@@ -1,0 +1,28 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.eslintcache
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Local configuration and private backups
+.env
+.env.*
+backups/
+*.bak
+*.dump
+*.sql
+*.backup
+*.db
+*.sqlite3
+
+# Local deployment configuration
+.vercel/
+
+# Local tooling
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+body {
+  @apply bg-neutral-950 text-neutral-100 antialiased selection:bg-[#820000]/40 selection:text-white;
+}
+
+html { scroll-padding-top: 112px; }
+img { max-width: 100%; }
+p, h1, h2, h3 { overflow-wrap: break-word; }
+:focus-visible { outline: 2px solid #e06060; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+.project-slider-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: italic;
+  font-weight: 400 !important;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+@theme {
+  --animate-flow: flow 4s linear infinite;
+  
+  @keyframes flow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 200%; }
+  }
+}

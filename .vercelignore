@@ -1,0 +1,11 @@
+backups/
+.env*
+**/.env*
+**/*.bak
+**/*.dump
+**/*.sql
+**/*.backup
+**/*.db
+**/*.sqlite3
+node_modules/
+dist/
