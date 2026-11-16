@@ -10,6 +10,7 @@ export interface Project {
   category?: string;
   technologies?: string[];
   coverImage?: string;
+  coverFit?: 'cover' | 'contain';
   galleryImages?: string[];
   githubUrl?: string;
   liveDemoUrl?: string;
@@ -25,8 +26,10 @@ const projectRecords: Project[] = [
   {
     "id": "1",
     "slug": "quiz-uygulamasi",
-    "coverImage": "/images/Java_app1.jpg",
+    "coverImage": "/images/OOP Quiz App.png",
+    "coverFit": "contain",
     "galleryImages": [
+      "/images/Java_app1.jpg",
       "/images/Java_app2.jpg"
     ],
     "title": "Quiz Uygulaması",
@@ -37,7 +40,7 @@ const projectRecords: Project[] = [
     ],
     "githubUrl": "https://github.com/BaverCls/QuizApp",
     "isDeveloping": false,
-    "displayOrder": 1,
+    "displayOrder": 7,
     "translations": {
       "en": {
         "title": "Quiz Application",
@@ -56,7 +59,7 @@ const projectRecords: Project[] = [
       "ER Tasarımı"
     ],
     "isDeveloping": false,
-    "displayOrder": 2,
+    "displayOrder": 3,
     "translations": {
       "en": {
         "title": "Twitter (X) Database Design",
@@ -71,7 +74,8 @@ const projectRecords: Project[] = [
   {
     "id": "3",
     "slug": "kot-yapi-kurumsal-web-sitesi",
-    "coverImage": "/images/kotyapilogo.webp",
+    "coverImage": "/images/kot_yapı_kurumsal_web.png",
+    "coverFit": "contain",
     "title": "Kot Yapı — Kurumsal Web Sitesi",
     "fullDescription": "Kot Yapı için gerçek kullanım amacıyla geliştirdiğim modern kurumsal web sitesi. Önceki prototip çalışmadan farklı olarak, sürdürülebilir bir frontend mimarisi, yeniden kullanılabilir bileşenler ve modern web geliştirme teknolojileri kullanılarak hazırlanıyor.\n\nSite; firmanın inşaat, kentsel dönüşüm ve mimarlık alanlarındaki hizmetlerini, tamamlanan projelerini ve kurumsal kimliğini profesyonel şekilde sunmayı hedefliyor. Responsive tasarım, performans, kullanıcı deneyimi ve Türkçe/İngilizce içerik desteği geliştirme sürecinin önemli parçalarını oluşturuyor.\n\nProje gerçek kullanıma yönelik olarak geliştiriliyor ve henüz geliştirme sürecinde.",
     "technologies": [
@@ -81,7 +85,7 @@ const projectRecords: Project[] = [
       "Tailwind CSS"
     ],
     "isDeveloping": true,
-    "displayOrder": 3,
+    "displayOrder": 4,
     "shortDescription": "React, TypeScript ve modern frontend teknolojileriyle geliştirdiğim; Kot Yapı'nın hizmetlerini ve projelerini modern, hızlı ve mobil uyumlu bir arayüzle sunan kurumsal web sitesi.",
     "translations": {
       "en": {
@@ -121,7 +125,7 @@ const projectRecords: Project[] = [
     ],
     "githubUrl": "https://github.com/BaverCls/MusicGenreDetection",
     "isDeveloping": false,
-    "displayOrder": 4,
+    "displayOrder": 5,
     "translations": {
       "en": {
         "title": "Music Genre Detection",
@@ -136,7 +140,8 @@ const projectRecords: Project[] = [
   {
     "id": "5",
     "slug": "campusnote-pro",
-    "coverImage": "/images/campusnote.jpeg",
+    "coverImage": "/images/campusnote_son.png",
+    "coverFit": "contain",
     "title": "CampusNote Pro 🎓",
     "fullDescription": "CampusNote Pro, öğrenci gruplarında kaybolan ders notu sorununu çözmek için tasarlanmış yapay zeka destekli bir akademik arşiv platformudur. Öğrenciler materyallerini fakülte ve ders kodu hiyerarşisine göre düzenli bir şekilde sisteme yükleyebilirler.\n\nYüklenen belgelerin kalitesi harici bir yapay zeka servisiyle denetlenir ve onaylanan içerikler yayına alınır.",
     "technologies": [
@@ -147,7 +152,7 @@ const projectRecords: Project[] = [
     ],
     "githubUrl": "https://github.com/BaverCls/CampusNote-Pro",
     "isDeveloping": false,
-    "displayOrder": 5,
+    "displayOrder": 6,
     "translations": {
       "en": {
         "title": "CampusNote Pro 🎓",
@@ -158,6 +163,8 @@ const projectRecords: Project[] = [
   {
     "id": "6",
     "slug": "student-information-system",
+    "coverImage": "/images/student-information-system.png",
+    "coverFit": "contain",
     "title": "Student Information System",
     "fullDescription": "Görsel tabanlı programlama dersim için yaptığım bu proje, öğrenci, eğitmen ve yönetici (admin) rolleri için özelleştirilmiş etkileşimli panellere sahip, rol tabanlı bir Üniversite Otomasyon Sistemidir. Geleneksel bir SQL veritabanı yerine yerel dosya sistemi (File I/O) mimarisi kullanılarak sıfırdan geliştirilmiş, modüler yapıda ve modern tasarımlı bir Java Swing masaüstü uygulamasıdır.",
     "technologies": [
@@ -167,7 +174,7 @@ const projectRecords: Project[] = [
     ],
     "githubUrl": "https://github.com/BaverCls/Student-Information-System",
     "isDeveloping": false,
-    "displayOrder": 6,
+    "displayOrder": 1,
     "translations": {
       "en": {
         "title": "Student Information System",
@@ -178,6 +185,8 @@ const projectRecords: Project[] = [
   {
     "id": "7",
     "slug": "santiye-takip-ve-saha-yonetimi",
+    "coverImage": "/images/Santiye_takip.png",
+    "coverFit": "contain",
     "title": "Şantiye Takip ve Saha Yönetim Sistemi",
     "shortDescription": "React Native, Spring Boot ve PostgreSQL kullanarak geliştirdiğim; inşaat projelerinde iş planlama, günlük saha kayıtları, ilerleme takibi ve problem yönetimini tek platformda birleştiren mobil bitirme projem.",
     "fullDescription": "İnşaat firmalarının şantiye süreçlerini dijital ortamda daha düzenli ve verimli yönetebilmesi amacıyla geliştirdiğim mobil uygulama ve aynı zamanda üniversite bitirme projem.\n\nSistem; projelerin, iş planlarının, günlük saha faaliyetlerinin, gerçekleşen iş miktarlarının, fotoğrafların ve saha problemlerinin merkezi olarak takip edilmesine odaklanıyor.\n\nMiktarlı işlerde gerçekleşen ilerlemenin otomatik hesaplanması, proje genelinde ağırlıklı ilerleme takibi, kullanıcı rollerine dayalı yetkilendirme ve raporlama uygulamanın önemli işlevleri arasında yer alıyor.\n\nMaliyet ve malzeme takibi de sistemin genişletilebilir kapsamı içerisinde değerlendiriliyor.\n\nMobil uygulama React Native ve Expo, backend Java Spring Boot, veritabanı ise PostgreSQL kullanılarak geliştiriliyor. REST API mimarisiyle mobil uygulama ve sunucu arasındaki veri iletişimi sağlanıyor.\n\nProje geliştirme aşamasındadır.",
@@ -199,7 +208,7 @@ const projectRecords: Project[] = [
     ],
     "category": "Mobil Geliştirme / Full-Stack",
     "isDeveloping": true,
-    "displayOrder": 7
+    "displayOrder": 2
   }
 ];
 

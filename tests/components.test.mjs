@@ -34,7 +34,7 @@ test('both homepages and every localized detail route render the correct text an
       assert(home.includes(messages[language].panel.serviceLabels[3]));
       assert(home.includes('lucide-smartphone'));
       assert(!home.includes('AI Workflow'));
-      assert(home.includes(`href="${prefix}/projects/quiz-uygulamasi/"`));
+      assert(home.includes(`href="${prefix}/projects/${projects[0].slug}/"`));
       assert(home.includes('aria-controls="mobile-navigation"'));
       for (const project of projects) {
         const html = render(`${prefix}/projects/${project.slug}`);

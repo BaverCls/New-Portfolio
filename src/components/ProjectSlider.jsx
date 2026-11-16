@@ -31,7 +31,7 @@ export default function ProjectSlider({ projects = [] }) {
     role="region" aria-label={t.projects.label} aria-roledescription={t.projects.carousel}>
     <AnimatePresence mode="wait">
       <MotionDiv key={project.id} initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.6 }} className="pointer-events-none absolute inset-0">
-        <ProjectImage src={project.coverImage} alt={project.title} className="w-full h-full object-cover opacity-35 group-hover:opacity-70 scale-105 transition-all duration-700" />
+        <ProjectImage src={project.coverImage} alt={project.title} className={`w-full h-full opacity-35 group-hover:opacity-70 transition-all duration-700 ${project.coverFit === 'contain' ? 'object-contain' : 'object-cover scale-105'}`} />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-[#050506]/65 to-transparent" />
       </MotionDiv>
     </AnimatePresence>

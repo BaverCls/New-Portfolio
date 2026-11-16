@@ -48,13 +48,14 @@ const tr = {
     "areas": [
       "Web",
       "Veri Mühendisliği",
-      "Yapay Zeka"
+      "Yapay Zeka",
+      "Mobil"
     ],
     "available": "Müsait",
-    "quote": "Web geliştirmeye frontend ile başladım. Zamanla backend ve veritabanı tarafını da keşfettikçe, bir fikri arayüzü, verisi ve iş mantığıyla birlikte çalışan bir ürüne dönüştürmenin beni daha çok motive ettiğini fark ettim. Araştırarak, deneyerek ve yapay zeka araçlarını asistan gibi kullanarak öğrenmeye devam ediyorum.",
+    "quote": "Yazılım geliştirmeye frontend ile başladım. Zamanla backend ve veritabanı teknolojileriyle çalışarak web uygulamalarının farklı katmanlarında deneyim kazandım. Geliştirdiğim projelerle mobil uygulama geliştirmeye de adım attım. Bugün özellikle web ve mobil teknolojilere ilgi duyuyor, bir fikri tasarımından iş mantığına kadar çalışan bir ürüne dönüştürmekten keyif alıyorum. Yapay Zeka araçlarından yararlanarak daha modern, estetik ve kullanıcı odaklı ürünler geliştirmeye ilgi duyuyorum. Yeni teknolojileri araştırarak ve gerçek projelerde uygulayarak kendimi geliştirmeye devam ediyorum.",
     "timeline": [
       {
-        "year": "2022 - Devam Ediyor",
+        "year": "2022-2027",
         "title": "Bilgisayar Mühendisliği",
         "subtitle": "İstanbul Arel Üniversitesi",
         "description": "İstanbul Arel Üniversitesi Bilgisayar Mühendisliği bölümünde eğitimime devam ediyorum. Yazılım dünyasının farklı disiplinlerine dair kapsamlı bir temel altyapı kazanıyorum.",
@@ -65,30 +66,33 @@ const tr = {
         ]
       },
       {
-        "year": "2023",
-        "title": "Frontend Geliştirme",
-        "subtitle": "Modern arayüz geliştirme",
-        "description": "Kullanıcıların doğrudan etkileşime girdiği, hızlı ve modern arayüzler geliştiriyorum. Tasarımları responsive ve performanslı kodlara dönüştürüyorum.",
+        "year": "2024",
+        "title": "Web Development",
+        "subtitle": "Frontend’den full-stack geliştirmeye",
+        "description": "Web geliştirmeye temel frontend teknolojilerini öğrenerek başladım. Sonraki aşamalarda backend ve veritabanı teknolojileriyle çalışarak uçtan uca full-stack web uygulamaları geliştirmeye yöneldim.",
         "tags": [
           "Bootstrap",
           "JavaScript",
           "React",
-          "Tailwind"
-        ]
-      },
-      {
-        "year": "2025",
-        "title": "Full-Stack Geliştirme",
-        "subtitle": "Uçtan uca ürün geliştirme",
-        "description": "Backend ve veritabanı sistemlerindeki temel yetkinliğimi frontend becerilerimle birleştirerek projeleri uçtan uca inşa ediyorum.",
-        "tags": [
+          "Tailwind",
           "FastAPI",
           "Spring Boot",
           "PostgreSQL",
           "Supabase"
         ]
+      },
+      {
+        "year": "2026",
+        "title": "Mobil Geliştirme",
+        "subtitle": "Mobil uygulama geliştirmeye ilk adımlar",
+        "description": "Mobil uygulama geliştirmeye yeni başladım. İlgi duyduğum bu alanda React Native ve Expo ile projeler geliştirerek öğrenmeye ve deneyim kazanmaya devam ediyorum.",
+        "tags": [
+          "React Native",
+          "Expo"
+        ]
       }
-    ]
+    ],
+    "mobile": "Mobil"
   },
   "projects": {
     "label": "Seçili Projeler",
@@ -193,13 +197,14 @@ const en: typeof tr = {
     "areas": [
       "Web",
       "Data Engineering",
-      "Artificial Intelligence"
+      "Artificial Intelligence",
+      "Mobile"
     ],
     "available": "Available",
-    "quote": "I started in web development with frontend work. As I explored backend systems and databases, I discovered that turning an idea into a working product—with its interface, data, and business logic—motivates me even more. I continue learning through research, experimentation, and AI tools as assistants.",
+    "quote": "I started in software development with frontend work. Over time, working with backend systems and databases gave me experience across the different layers of web applications. My projects also led me to take my first steps into mobile app development. Today, I am particularly interested in web and mobile technologies, and I enjoy turning an idea into a working product, from its design to its business logic. I am interested in using AI tools to build more modern, visually refined, and user-focused products. I continue to develop my skills by exploring new technologies and applying them in real projects.",
     "timeline": [
       {
-        "year": "2022 - Present",
+        "year": "2022-2027",
         "title": "Computer Engineering",
         "subtitle": "Istanbul Arel University",
         "description": "I am studying Computer Engineering at Istanbul Arel University, building a broad foundation across different areas of software engineering.",
@@ -210,30 +215,33 @@ const en: typeof tr = {
         ]
       },
       {
-        "year": "2023",
-        "title": "Frontend Development",
-        "subtitle": "Building modern interfaces",
-        "description": "I build fast, modern interfaces that people interact with directly, turning designs into responsive, performant applications.",
+        "year": "2024",
+        "title": "Web Development",
+        "subtitle": "From frontend to full-stack development",
+        "description": "I started with the fundamentals of frontend development. As I began working with backend systems and databases, I moved into building full-stack web applications from end to end.",
         "tags": [
           "Bootstrap",
           "JavaScript",
           "React",
-          "Tailwind"
-        ]
-      },
-      {
-        "year": "2025",
-        "title": "Full-Stack Development",
-        "subtitle": "End-to-end product development",
-        "description": "I combine my foundation in backend systems and databases with my frontend skills to build projects from end to end.",
-        "tags": [
+          "Tailwind",
           "FastAPI",
           "Spring Boot",
           "PostgreSQL",
           "Supabase"
         ]
+      },
+      {
+        "year": "2026",
+        "title": "Mobile Development",
+        "subtitle": "Getting started with mobile apps",
+        "description": "I recently started exploring mobile application development. It is an area that interests me, and I am continuing to learn and gain experience through projects built with React Native and Expo.",
+        "tags": [
+          "React Native",
+          "Expo"
+        ]
       }
-    ]
+    ],
+    "mobile": "Mobile"
   },
   "projects": {
     "label": "Selected Projects",

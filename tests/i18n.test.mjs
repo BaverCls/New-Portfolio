@@ -66,7 +66,7 @@ test('new projects are developing, retain their stacks, and do not inherit proto
   assert.deepEqual(kot.technologies, ['React', 'TypeScript', 'Vite', 'Tailwind CSS']);
   assert(site.technologies.includes('Spring Boot') && site.technologies.includes('PostgreSQL'));
   assert(kot.previousVersion.fullDescription.includes('ASP.NET'));
-  assert.deepEqual(projects.map(project => project.id), ['1', '2', '3', '4', '5', '6', '7']);
+  assert.deepEqual(projects.map(project => project.id), ['6', '7', '2', '3', '4', '5', '1']);
 });
 
 test('metadata follows the localized project, home and 404 content', () => {

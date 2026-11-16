@@ -1,7 +1,7 @@
 import { useI18n } from '../i18n/useI18n';
 import { profile } from '../data/profile';
 import { motion } from 'framer-motion';
-import { GraduationCap, Code2, Briefcase, Sparkles, Globe, Database } from 'lucide-react';
+import { GraduationCap, Code2, Smartphone, Sparkles, Globe, Database } from 'lucide-react';
 
 const MotionArticle = motion.article;
 const MotionAside = motion.aside;
@@ -11,7 +11,7 @@ export default function Experience() {
   const timelineStyles = [
     { icon: GraduationCap, accent: 'text-red-300', glow: 'bg-red-500/10' },
     { icon: Code2, accent: 'text-blue-300', glow: 'bg-blue-500/10' },
-    { icon: Briefcase, accent: 'text-purple-300', glow: 'bg-purple-500/10' },
+    { icon: Smartphone, accent: 'text-purple-300', glow: 'bg-purple-500/10' },
   ];
   const timelineData = t.about.timeline.map((item, index) => ({ ...item, ...timelineStyles[index] }));
 
@@ -52,6 +52,7 @@ export default function Experience() {
     { label: t.about.areas[0], icon: Globe },
     { label: t.about.areas[1], icon: Database },
     { label: t.about.areas[2], icon: Sparkles },
+    { label: t.about.areas[3], icon: Smartphone },
   ];
 
   return (
@@ -153,6 +154,13 @@ export default function Experience() {
                     {chip.label}
                   </span>
                 ))}
+                <span className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.035] px-3 py-1.5 text-xs font-medium text-white/62">
+                  <span className="inline-flex shrink-0 items-center gap-0.5 opacity-80">
+                    <img src="/images/skills/ios.svg" alt="iOS" className="h-3 w-3" />
+                    <img src="/images/skills/android.svg" alt="Android" className="h-3 w-3" />
+                  </span>
+                  {t.about.mobile}
+                </span>
               </div>
 
               <p className="rounded-lg border border-white/[0.055] bg-white/[0.025] p-4 text-sm italic leading-relaxed text-white/52">
