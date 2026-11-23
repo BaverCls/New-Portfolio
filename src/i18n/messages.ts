@@ -20,7 +20,7 @@ const tr = {
       "Çalışan",
       "Ürüne"
     ],
-    "description": "Frontend, backend ve veritabanı tarafını birleştirerek uçtan uca modern web çözümleri geliştiriyorum.",
+    "description": "Web ve mobil uygulamalar geliştiriyor, projelerimde arayüzden veritabanına kadar farklı katmanlarda çalışıyorum.",
     "projects": "Projeleri Gör",
     "contact": "İletişime Geç"
   },
@@ -115,26 +115,19 @@ const tr = {
     "missingImage": "Proje görseli henüz eklenmedi"
   },
   "contact": {
-    "quote": "Projelerinizi fikir aşamasından alıp, arayüzden veritabanına kadar her adımda titizlikle çalışarak canlı bir ürüne dönüştürebiliriz.",
     "heading": "Bir proje fikriniz mi var?",
-    "steps": [
-      {
-        "title": "İletişime Geçin",
-        "desc": "Projenizi kısaca anlatın. Fikir aşamasında olması yeterli."
-      },
-      {
-        "title": "Planlama",
-        "desc": "Kapsam, teknoloji yığını ve timeline'ı birlikte belirleriz."
-      },
-      {
-        "title": "Geliştirme",
-        "desc": "Hızlı iterasyonlarla inşa ederim, sizi süreçte güncel tutarım."
-      },
-      {
-        "title": "Teslim",
-        "desc": "Canlıya alır, gerekli desteği sağlarım."
-      }
-    ]
+    "description": "Bir web ya da mobil uygulama fikriniz varsa, bana yazın. Üzerine birlikte konuşalım.",
+    "sendEmail": "E-posta gönder",
+    "openMailApp": "Posta uygulamasında aç",
+    "copyEmail": "E-posta adresini kopyala",
+    "emailCopied": "E-posta adresi kopyalandı.",
+    "emailSelected": "E-posta adresi seçildi. Kopyalamak için klavyenizi kullanabilirsiniz.",
+    "previewAlt": "Portfolyonun dizüstü bilgisayar ve telefon ekranlarındaki açılış görünümü",
+    "webTitle": "Web uygulamaları",
+    "webDescription": "Arayüzden veritabanına uzanan web projeleri.",
+    "mobileTitle": "Mobil uygulamalar",
+    "mobileDescription": "React Native ve Expo ile iOS ve Android.",
+    "socialLinks": "Sosyal medya"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
@@ -169,7 +162,7 @@ const en: typeof tr = {
       "To Working",
       "Products"
     ],
-    "description": "I bring frontend, backend, and databases together to build modern web solutions from end to end.",
+    "description": "I build web and mobile applications and work across different layers, from the interface to the database.",
     "projects": "View Projects",
     "contact": "Get in Touch"
   },
@@ -264,26 +257,19 @@ const en: typeof tr = {
     "missingImage": "Project image coming soon"
   },
   "contact": {
-    "quote": "We can take your project from an initial idea to a working product, carefully building every part from the interface to the database.",
     "heading": "Have a project in mind?",
-    "steps": [
-      {
-        "title": "Get in Touch",
-        "desc": "Tell me briefly about your project. An initial idea is enough."
-      },
-      {
-        "title": "Planning",
-        "desc": "We define the scope, technology stack, and timeline together."
-      },
-      {
-        "title": "Development",
-        "desc": "I build in short iterations and keep you updated along the way."
-      },
-      {
-        "title": "Delivery",
-        "desc": "I launch the project and provide the support it needs."
-      }
-    ]
+    "description": "If you have an idea for a web or mobile app, write to me. We can talk it through.",
+    "sendEmail": "Send an email",
+    "openMailApp": "Open in mail app",
+    "copyEmail": "Copy email address",
+    "emailCopied": "Email address copied.",
+    "emailSelected": "Email address selected. You can copy it with your keyboard.",
+    "previewAlt": "The portfolio’s opening section on laptop and phone screens",
+    "webTitle": "Web applications",
+    "webDescription": "Web projects from the interface to the database.",
+    "mobileTitle": "Mobile applications",
+    "mobileDescription": "React Native and Expo for iOS and Android.",
+    "socialLinks": "Social media"
   },
   "notFound": {
     "title": "Page not found",

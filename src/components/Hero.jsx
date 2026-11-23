@@ -27,7 +27,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute left-5 top-4 hidden h-[72%] w-px bg-gradient-to-b from-transparent via-[#A30000]/18 to-transparent md:block" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 bottom-[-2rem] h-20 bg-gradient-to-b from-transparent to-[#050506]/45" aria-hidden="true" />
 
-      <div className="relative z-10 grid gap-12 lg:grid-cols-12 lg:items-end">
+      <div className="relative z-10 grid gap-12 lg:grid-cols-12 lg:items-center">
         <MotionDiv
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
@@ -36,14 +36,14 @@ export default function Hero() {
         >
           <h1 className="max-w-4xl font-sans text-[clamp(2.5rem,10vw,3rem)] font-bold leading-[1.15] tracking-tighter text-white sm:text-6xl md:text-7xl lg:text-[clamp(3.5rem,6.2vw,6rem)]">
             {t.hero.lines[0]}
-            <span className="block text-white/25 mb-2">{t.hero.lines[1]}</span>
+            <span className="block portfolio-hero-middle mb-2">{t.hero.lines[1]}</span>
             <span className="block">
-              {t.hero.lines[2]}<span className="font-serif italic text-[#A30000]">.</span>
+              {t.hero.lines[2]}<span className="font-serif italic portfolio-hero-dot">.</span>
             </span>
           </h1>
 
           <div className="mt-10 max-w-xl space-y-7">
-            <p className="text-base font-light leading-relaxed text-white/50 sm:text-lg">
+            <p className="text-base font-light leading-relaxed portfolio-hero-copy sm:text-lg">
               {t.hero.description}
             </p>
 
@@ -51,7 +51,7 @@ export default function Hero() {
               <a
                 href="#projects"
                 onClick={(event) => scrollToSection(event, '#projects')}
-                className="group inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#820000] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#A30000] sm:w-fit"
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-lg portfolio-primary px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 sm:w-fit"
               >
                 {t.hero.projects}
                 <MoveUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

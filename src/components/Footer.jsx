@@ -1,4 +1,27 @@
+import { Github, Instagram, Linkedin, Link2 } from 'lucide-react';
 import { profile, contactLinks } from '../data/profile';
+import { useI18n } from '../i18n/useI18n';
+
+const socialIcons = { GitHub: Github, LinkedIn: Linkedin, Instagram };
+
 export default function Footer() {
-  return <footer className="py-12 border-t border-white/5 px-6"><div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6"><p className="text-neutral-500 text-sm">© {new Date().getFullYear()} {profile.name}.</p><div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-neutral-500">{contactLinks.map(link => <a key={link.label} href={link.url} target={link.url.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white transition-colors">{link.label}</a>)}</div></div></footer>;
+  const { t } = useI18n();
+
+  return (
+    <footer className="border-t border-white/10 px-6 py-4 sm:py-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <p className="text-sm text-neutral-400">© {new Date().getFullYear()} {profile.name}.</p>
+        <nav aria-label={t.contact.socialLinks} className="flex gap-1">
+          {contactLinks.map(link => {
+            const Icon = socialIcons[link.label] ?? Link2;
+            return (
+              <a key={link.label} href={link.url} target="_blank" rel="noreferrer" aria-label={link.label} title={link.label} className="grid size-11 place-items-center rounded-lg text-neutral-400 transition-colors hover:bg-white/5 hover:text-white">
+                <Icon className="size-[18px]" aria-hidden="true" />
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </footer>
+  );
 }

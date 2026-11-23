@@ -45,19 +45,12 @@ function MainPortfolio() {
         {/* Giriş Kısmı */}
         <Hero />
 
-        {/* Projects Slider Section (Yerel Projeler) */}
-        <section className="relative mb-32 pt-0">
-          <div className="relative flex justify-between items-end mb-10 border-t border-white/[0.06] pt-12">
-            <div>
-              <h2 className="text-m uppercase tracking-[0.2em] text-[#820000] font-bold mb-2">{t.projects.label}</h2>
-              <p className="text-3xl font-serif italic">{t.projects.heading}</p>
-            </div>
-            
-          </div>
-          
-          <div id="projects" className="relative scroll-mt-28">
+        <section id="projects" className="portfolio-section">
+          <header className="portfolio-section-heading">
+            <p>{t.projects.label}</p>
+            <h2>{t.projects.heading}</h2>
+          </header>
           <ProjectSlider projects={featuredProjects} />
-          </div>
         </section>
 
         {/* Eğitim ve Deneyim (Timeline) */}

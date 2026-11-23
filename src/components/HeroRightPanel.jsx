@@ -1,106 +1,37 @@
-import { useI18n } from '../i18n/useI18n';
-import { profile } from '../data/profile';
+import { Code2, Monitor, Rocket, Activity, Smartphone, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { Activity, Code2, Clock, MapPin, Monitor, Rocket, Smartphone, Zap } from 'lucide-react';
-import { createElement } from 'react';
+import { profile } from '../data/profile';
+import { useI18n } from '../i18n/useI18n';
 
 const MotionDiv = motion.div;
-
-const SERVICES = [
-  { icon: Rocket, label: 'MVP Dev' },
-  { icon: Monitor, label: 'Full-Stack' },
-  { icon: Activity, label: 'Deployment' },
-  { icon: Smartphone, label: 'mobile' },
-];
+const serviceIcons = [Rocket, Monitor, Activity, Smartphone];
 
 export default function HeroRightPanel() {
   const { t } = useI18n();
+
   return (
-    <MotionDiv
-      initial={{ opacity: 0, x: 18 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.55, delay: 0.18, ease: 'easeOut' }}
-      className="lg:col-span-5 lg:self-center"
-    >
-      <div className="grid grid-cols-2 gap-3">
-        <div className="col-span-2 rounded-lg border border-white/[0.07] bg-gradient-to-br from-white/[0.055] to-white/[0.018] p-5 backdrop-blur-sm transition-colors duration-300 hover:border-[#A30000]/22">
-          <div className="flex items-center gap-4">
-            <div className="relative shrink-0">
-              <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-gradient-to-br from-[#A30000] to-[#4d0000]">
-                <span className="text-xl font-semibold text-white">{profile.initials}</span>
-              </div>
-              <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-[3px] border-[#050506] bg-emerald-500">
-                <span className="text-[9px] font-bold text-white">✓</span>
-              </div>
-            </div>
-
-            <div className="min-w-0">
-              <h2 className="break-words text-lg font-semibold text-white">{profile.name}</h2>
-              <p className="text-sm text-white/42">{profile.role}</p>
-            </div>
-          </div>
+    <MotionDiv className="portfolio-hero-card lg:col-span-5 lg:self-center"
+      initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.14 }}>
+      <div className="portfolio-profile-header">
+        <span className="portfolio-monogram">{profile.initials}</span>
+        <div>
+          <h2>{profile.name}</h2>
+          <p>{profile.role}</p>
         </div>
-
-        <div className="rounded-lg border border-white/[0.055] bg-white/[0.026] p-4 transition-colors duration-300 hover:border-[#A30000]/22">
-          <Code2 className="mb-4 h-5 w-5 text-[#A30000]" />
-          <span className="block text-3xl font-light text-white">{profile.experienceLabel}</span>
-          <span className="mt-1 block text-xs uppercase text-white/32">{t.panel.experience}</span>
-        </div>
-
-        <div className="rounded-lg border border-white/[0.055] bg-white/[0.026] p-4 transition-colors duration-300 hover:border-[#A30000]/22">
-          <Zap className="mb-4 h-5 w-5 text-[#ffd400]" />
-          <span className="block text-3xl font-light text-white">{profile.projectCountLabel}</span>
-          <span className="mt-1 block text-xs uppercase text-white/32">{t.panel.projects}</span>
-        </div>
-
-        <div className="col-span-2 rounded-lg border border-emerald-500/16 bg-gradient-to-r from-emerald-500/8 to-white/[0.012] p-4">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15">
-                <Clock className="h-5 w-5 text-emerald-300" />
-              </div>
-              <div>
-                <span className="block text-sm font-medium text-emerald-300">{t.panel.available}</span>
-                <span className="text-xs text-white/35">{t.panel.opportunities}</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/60 animate-pulse" />
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/30 animate-pulse" />
-            </div>
-          </div>
-        </div>
-
-        <div className="col-span-2 rounded-lg border border-white/[0.055] bg-[#090909]/70 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.025)]">
-          <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/22">
-            {t.panel.services} 
-          </p>
-          <div className="grid grid-cols-2 gap-y-4 sm:grid-cols-4 sm:gap-y-0 lg:grid-cols-2 lg:gap-y-4 xl:grid-cols-4 xl:gap-y-0">
-            {SERVICES.map(({ icon, label }, index) => (
-              <div key={label} className="relative flex flex-col items-center justify-center gap-2 px-2">
-                {index > 0 && (
-                  <span className="absolute left-0 top-1/2 hidden h-10 w-px -translate-y-1/2 bg-white/[0.075] sm:block lg:hidden xl:block" />
-                )}
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A30000]/13 text-[#D00000]">
-                  {createElement(icon, { className: 'h-4 w-4', strokeWidth: 1.8 })}
-                </span>
-                <span className="min-w-0 break-words text-center text-xs font-medium text-white/52">{t.panel.serviceLabels[index]}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="col-span-2 rounded-lg border border-white/[0.045] bg-[#090909]/68 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.02)]">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <MapPin className="h-4 w-4 shrink-0 text-[#A30000]" />
-              <span className="text-sm text-white/52">{t.panel.location}</span>
-            </div>
-            <span className="text-xs text-white/32">GMT+3</span>
-          </div>
-        </div>
+      </div>
+      <div className="portfolio-stats">
+        <div><strong>{profile.experienceLabel}</strong><span>{t.panel.experience}</span></div>
+        <div><strong>{profile.projectCountLabel}</strong><span>{t.panel.projects}</span></div>
+      </div>
+      <div className="portfolio-services" aria-label={t.panel.services}>
+        {t.panel.serviceLabels.map((label, index) => {
+          const Icon = serviceIcons[index] ?? Code2;
+          return <span key={label}><Icon aria-hidden="true" />{label}</span>;
+        })}
+      </div>
+      <div className="portfolio-card-caption">
+        <span><i />{t.panel.available}</span>
+        <span><MapPin aria-hidden="true" />{t.panel.location}</span>
       </div>
     </MotionDiv>
   );

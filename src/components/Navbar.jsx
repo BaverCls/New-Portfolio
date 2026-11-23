@@ -22,7 +22,7 @@ export default function Navbar() {
   return <nav aria-label={t.nav.label} onKeyDown={event => { if (event.key === 'Escape') { setIsOpen(false); event.currentTarget.querySelector('[aria-controls="mobile-navigation"]')?.focus(); } }} className="fixed top-0 left-0 right-0 z-50 px-3 py-4 sm:px-6 sm:py-6">
     <div className="max-w-7xl mx-auto flex min-w-0 justify-between items-center gap-2 glass rounded-2xl px-3 py-2 sm:px-6 sm:py-3">
       <Link to={path('/')} aria-label={t.nav.home} onClick={event => { setIsOpen(false); if (['/', '/en', '/en/'].includes(pathname)) { event.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }} className="min-w-0 text-xs sm:text-lg xl:text-xl font-bold tracking-tighter leading-snug">
-        {profile.name.toLocaleUpperCase('tr-TR')}<span className="text-rose-800">.</span>
+        {profile.name.toLocaleUpperCase('tr-TR')}<span className="portfolio-brand-dot">.</span>
       </Link>
       <div className="hidden lg:flex items-center gap-5 xl:gap-8">
         {navLinks.map(link => <Link key={link.hash} to={path('/' + link.hash)} onClick={event => handleScroll(event, link.hash)} className="inline-flex min-h-11 items-center text-sm font-medium text-neutral-400 hover:text-white transition-colors">{link.name}</Link>)}
