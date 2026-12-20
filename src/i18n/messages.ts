@@ -129,6 +129,9 @@ const tr = {
     "mobileDescription": "React Native ve Expo ile iOS ve Android.",
     "socialLinks": "Sosyal medya"
   },
+  "footer": {
+    "credit": "Tasarım & Geliştirme"
+  },
   "notFound": {
     "title": "Sayfa bulunamadı",
     "description": "Bu adres mevcut değil veya proje kaldırılmış olabilir.",
@@ -270,6 +273,9 @@ const en: typeof tr = {
     "mobileTitle": "Mobile applications",
     "mobileDescription": "React Native and Expo for iOS and Android.",
     "socialLinks": "Social media"
+  },
+  "footer": {
+    "credit": "Design & Development"
   },
   "notFound": {
     "title": "Page not found",

@@ -26,7 +26,7 @@ const projectRecords: Project[] = [
   {
     "id": "1",
     "slug": "quiz-uygulamasi",
-    "coverImage": "/images/OOP Quiz App.png",
+    "coverImage": "/images/OOP Quiz App.webp",
     "coverFit": "contain",
     "galleryImages": [
       "/images/Java_app1.jpg",
@@ -40,7 +40,7 @@ const projectRecords: Project[] = [
     ],
     "githubUrl": "https://github.com/BaverCls/QuizApp",
     "isDeveloping": false,
-    "displayOrder": 7,
+    "displayOrder": 8,
     "translations": {
       "en": {
         "title": "Quiz Application",
@@ -59,7 +59,7 @@ const projectRecords: Project[] = [
       "ER Tasarımı"
     ],
     "isDeveloping": false,
-    "displayOrder": 3,
+    "displayOrder": 4,
     "translations": {
       "en": {
         "title": "Twitter (X) Database Design",
@@ -74,7 +74,7 @@ const projectRecords: Project[] = [
   {
     "id": "3",
     "slug": "kot-yapi-kurumsal-web-sitesi",
-    "coverImage": "/images/kot_yapı_kurumsal_web.png",
+    "coverImage": "/images/kot_yapı_kurumsal_web.webp",
     "coverFit": "contain",
     "title": "Kot Yapı — Kurumsal Web Sitesi",
     "fullDescription": "Kot Yapı için gerçek kullanım amacıyla geliştirdiğim modern kurumsal web sitesi. Önceki prototip çalışmadan farklı olarak, sürdürülebilir bir frontend mimarisi, yeniden kullanılabilir bileşenler ve modern web geliştirme teknolojileri kullanılarak hazırlanıyor.\n\nSite; firmanın inşaat, kentsel dönüşüm ve mimarlık alanlarındaki hizmetlerini, tamamlanan projelerini ve kurumsal kimliğini profesyonel şekilde sunmayı hedefliyor. Responsive tasarım, performans, kullanıcı deneyimi ve Türkçe/İngilizce içerik desteği geliştirme sürecinin önemli parçalarını oluşturuyor.\n\nProje gerçek kullanıma yönelik olarak geliştiriliyor ve henüz geliştirme sürecinde.",
@@ -85,7 +85,7 @@ const projectRecords: Project[] = [
       "Tailwind CSS"
     ],
     "isDeveloping": true,
-    "displayOrder": 4,
+    "displayOrder": 5,
     "shortDescription": "React, TypeScript ve modern frontend teknolojileriyle geliştirdiğim; Kot Yapı'nın hizmetlerini ve projelerini modern, hızlı ve mobil uyumlu bir arayüzle sunan kurumsal web sitesi.",
     "translations": {
       "en": {
@@ -125,7 +125,7 @@ const projectRecords: Project[] = [
     ],
     "githubUrl": "https://github.com/BaverCls/MusicGenreDetection",
     "isDeveloping": false,
-    "displayOrder": 5,
+    "displayOrder": 6,
     "translations": {
       "en": {
         "title": "Music Genre Detection",
@@ -140,7 +140,7 @@ const projectRecords: Project[] = [
   {
     "id": "5",
     "slug": "campusnote-pro",
-    "coverImage": "/images/campusnote_son.png",
+    "coverImage": "/images/campusnote_son.webp",
     "coverFit": "contain",
     "title": "CampusNote Pro 🎓",
     "fullDescription": "CampusNote Pro, öğrenci gruplarında kaybolan ders notu sorununu çözmek için tasarlanmış yapay zeka destekli bir akademik arşiv platformudur. Öğrenciler materyallerini fakülte ve ders kodu hiyerarşisine göre düzenli bir şekilde sisteme yükleyebilirler.\n\nYüklenen belgelerin kalitesi harici bir yapay zeka servisiyle denetlenir ve onaylanan içerikler yayına alınır.",
@@ -152,7 +152,7 @@ const projectRecords: Project[] = [
     ],
     "githubUrl": "https://github.com/BaverCls/CampusNote-Pro",
     "isDeveloping": false,
-    "displayOrder": 6,
+    "displayOrder": 7,
     "translations": {
       "en": {
         "title": "CampusNote Pro 🎓",
@@ -163,7 +163,7 @@ const projectRecords: Project[] = [
   {
     "id": "6",
     "slug": "student-information-system",
-    "coverImage": "/images/student-information-system.png",
+    "coverImage": "/images/student-information-system.webp",
     "coverFit": "contain",
     "title": "Student Information System",
     "fullDescription": "Görsel tabanlı programlama dersim için yaptığım bu proje, öğrenci, eğitmen ve yönetici (admin) rolleri için özelleştirilmiş etkileşimli panellere sahip, rol tabanlı bir Üniversite Otomasyon Sistemidir. Geleneksel bir SQL veritabanı yerine yerel dosya sistemi (File I/O) mimarisi kullanılarak sıfırdan geliştirilmiş, modüler yapıda ve modern tasarımlı bir Java Swing masaüstü uygulamasıdır.",
@@ -185,7 +185,7 @@ const projectRecords: Project[] = [
   {
     "id": "7",
     "slug": "santiye-takip-ve-saha-yonetimi",
-    "coverImage": "/images/Santiye_takip.png",
+    "coverImage": "/images/Santiye_takip.webp",
     "coverFit": "contain",
     "title": "Şantiye Takip ve Saha Yönetim Sistemi",
     "shortDescription": "React Native, Spring Boot ve PostgreSQL kullanarak geliştirdiğim; inşaat projelerinde iş planlama, günlük saha kayıtları, ilerleme takibi ve problem yönetimini tek platformda birleştiren mobil bitirme projem.",
@@ -209,6 +209,31 @@ const projectRecords: Project[] = [
     "category": "Mobil Geliştirme / Full-Stack",
     "isDeveloping": true,
     "displayOrder": 2
+  },
+  {
+    "id": "8",
+    "slug": "retail-inventory",
+    "coverImage": "/images/retail-inventory/01-overview.webp",
+    "coverFit": "contain",
+    "galleryImages": [
+      "/images/retail-inventory/02-assortment.webp",
+      "/images/retail-inventory/03-scenarios.webp",
+      "/images/retail-inventory/04-ai-analyst.webp"
+    ],
+    "title": "RIOA — Perakende Envanter Karar Destek Sistemi",
+    "shortDescription": "Tek bir otomatın geçmiş satış verilerinden yola çıkarak talep tahmini, ürün yerleşimi ve dolum sıklığı kararlarını destekleyen akademik prototip.",
+    "fullDescription": "RIOA, bir otomatta hangi ürünün ne kadar satacağını, hangi ürüne kaç göz ayrılacağını ve makinenin ne sıklıkla doldurulacağını geçmiş veriler üzerinden inceleyen bir karar destek sistemidir. Ocak 2006 – Şubat 2009 arasında 781 ziyarette kaydedilen 49 ürünün verisini kullanır.\n\nGenel bakış ekranı satış, ciro, brüt kâr ve boş göz oranını, makinenin son ziyaretteki doluluk durumuyla birlikte gösterir.\n\nPlanlama bölümünde 32 gözün ürünlere dağılımı için dinamik programlama ve açgözlü (greedy) yöntemin sonuçları mevcut yerleşimle karşılaştırılır. Senaryo ekranı ise farklı ziyaret sıklıklarının karşılanan talebe, kaçan satışa ve net katkıya etkisini 1.000 tekrarlı simülasyon sonuçlarıyla sunar.\n\nAnalist ekranında kayıtlı satış, tahmin ve planlar hakkında soru sorulabilir; yanıtlar metin ve grafikle verilir. Arayüz Türkçe ve İngilizce kullanılabilir.",
+    "category": "Veri Analizi / Karar Destek",
+    "isDeveloping": false,
+    "displayOrder": 3,
+    "translations": {
+      "en": {
+        "title": "RIOA — Retail Inventory Decision Support",
+        "shortDescription": "An academic prototype that uses the sales history of a single vending machine to support demand forecasting, slot allocation, and refill frequency decisions.",
+        "fullDescription": "RIOA is a decision support system that uses historical data to explore how much each product in a vending machine will sell, how many slots it should get, and how often the machine should be refilled. It draws on records for 49 products over 781 visits between January 2006 and February 2009.\n\nThe overview shows units sold, revenue, gross profit, and the share of empty slots, alongside the machine's stock at the last recorded visit.\n\nIn the planning section, dynamic programming and greedy allocations of the 32 slots are compared with the current layout. The scenarios view shows how visit frequency affects demand served, lost sales, and net contribution, using results from 1,000 simulation replications.\n\nThe analyst view answers questions about saved sales, forecasts, and plans with text and charts. The interface is available in Turkish and English.",
+        "category": "Data Analysis / Decision Support"
+      }
+    }
   }
 ];
 

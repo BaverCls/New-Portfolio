@@ -2,6 +2,7 @@ export const profile = {
   name: 'Mustafa Baver Çalış',
   role: 'Full-Stack Developer',
   initials: 'MB',
+  signature: { name: 'Baver Çalış', monogram: 'BÇ' },
   location: 'İstanbul, Türkiye',
   experienceLabel: '3+',
   projectCountLabel: '20+',

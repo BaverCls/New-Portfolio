@@ -43,8 +43,8 @@ test('saved preference applies at entry while deep links determine their languag
   assert.equal(initialLanguagePath('/projects/quiz-uygulamasi', 'en'), '/projects/quiz-uygulamasi');
 });
 
-test('all seven distinct projects have English text and missing translations fall back to TR', () => {
-  assert.equal(projects.length, 7);
+test('all eight distinct projects have English text and missing translations fall back to TR', () => {
+  assert.equal(projects.length, 8);
   for (const project of projects) {
     assert(project.translations.en.title);
     assert(project.translations.en.fullDescription);
@@ -66,7 +66,7 @@ test('new projects are developing, retain their stacks, and do not inherit proto
   assert.deepEqual(kot.technologies, ['React', 'TypeScript', 'Vite', 'Tailwind CSS']);
   assert(site.technologies.includes('Spring Boot') && site.technologies.includes('PostgreSQL'));
   assert(kot.previousVersion.fullDescription.includes('ASP.NET'));
-  assert.deepEqual(projects.map(project => project.id), ['6', '7', '2', '3', '4', '5', '1']);
+  assert.deepEqual(projects.map(project => project.id), ['6', '7', '8', '2', '3', '4', '5', '1']);
 });
 
 test('metadata follows the localized project, home and 404 content', () => {

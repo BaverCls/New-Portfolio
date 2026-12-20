@@ -44,13 +44,14 @@ Hero metni `components/Hero.jsx`, eğitim/deneyim ve ilgi alanları `components/
 
 Veritabanı yedeğindeki altı proje, tam açıklamaları, teknoloji listeleri ve var olan bağlantılarıyla aktarıldı. Boş bağlantı ve tarihler uydurulmadı. Orijinal `is_developing` değerleri aynen korundu; Müzik Türü Tespiti açıklamasında geliştirme sürdüğü yazsa da yedekte bu bayrak false idi.
 
-- Quiz Uygulaması: kapak `OOP Quiz App.png`; iki özgün ekran görüntüsü galeride.
+- Quiz Uygulaması: kapak `OOP Quiz App.webp`; iki özgün ekran görüntüsü galeride.
 - Twitter (X) Tipi Veritabanı Tasarımı: `x.jpg`.
-- Kot Yapı — Kurumsal Web Sitesi: kapak `kot_yapı_kurumsal_web.png`.
+- Kot Yapı — Kurumsal Web Sitesi: kapak `kot_yapı_kurumsal_web.webp`.
 - Müzik Türü Tespiti: `ml_dl.jpg`.
-- CampusNote Pro: kapak `campusnote_son.png`.
-- Student Information System: kapak `student-information-system.png`; yatay düzenlenmiş sürümde öğretim üyesi bilgileri temsili adla değiştirilmiştir.
-- Şantiye Takip ve Saha Yönetim Sistemi: kapak `Santiye_takip.png`.
+- CampusNote Pro: kapak `campusnote_son.webp`.
+- Student Information System: kapak `student-information-system.webp`; yatay düzenlenmiş sürümde öğretim üyesi bilgileri temsili adla değiştirilmiştir.
+- Şantiye Takip ve Saha Yönetim Sistemi: kapak `Santiye_takip.webp`.
+- RIOA (Retail Inventory): görseller `public/images/retail-inventory/` içinde; kapak `01-overview.webp`, diğer üç ekran galeride.
 
 Twitter projesinin GitHub adresi hâlâ eksiktir. Güncel Kot Yapı ve şantiye takip projelerine doğrulanmış GitHub/demo adresleri verilmedi; link butonları gizlidir. Eski Kot Yapı prototipinin açıklaması, teknolojileri ve demo bağlantısı aynı kaydın `previousVersion` alanında korunur. Bu bağlantı yeni kurumsal sitenin demosu olarak gösterilmez.
 

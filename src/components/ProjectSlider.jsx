@@ -58,9 +58,9 @@ export default function ProjectSlider({ projects = [] }) {
             {project.isDeveloping && <p className="portfolio-status"><i />{t.projects.developing}</p>}
             <h3>{project.title}</h3>
             <p className="portfolio-slide-description">{project.shortDescription || project.fullDescription}</p>
-            <ul className="portfolio-tags" aria-label={language === 'en' ? 'Technologies' : 'Teknolojiler'}>
-              {project.technologies?.map(tag => <li key={tag}>{tag}</li>)}
-            </ul>
+            {project.technologies?.length > 0 && <ul className="portfolio-tags" aria-label={language === 'en' ? 'Technologies' : 'Teknolojiler'}>
+              {project.technologies.map(tag => <li key={tag}>{tag}</li>)}
+            </ul>}
             <Link className="portfolio-inline-link" to={path('/projects/' + project.slug + '/')}>
               {t.projects.details}<ArrowUpRight size={17} aria-hidden="true" />
             </Link>

@@ -62,8 +62,10 @@ export default function ProjectDetail() {
         {(project.technologies?.length > 0 || rest.length > 0) && (
           <section className="portfolio-detail-body">
             <div>
-              <h2>{english ? 'Technologies' : 'Teknolojiler'}</h2>
-              <ul className="portfolio-tags">{project.technologies?.map(tag => <li key={tag}>{tag}</li>)}</ul>
+              {project.technologies?.length > 0 && <>
+                <h2>{english ? 'Technologies' : 'Teknolojiler'}</h2>
+                <ul className="portfolio-tags">{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>
+              </>}
             </div>
             {!!rest.length && <div className="portfolio-detail-copy">
               <h2>{english ? 'About this project' : 'Proje hakkında'}</h2>

@@ -1,11 +1,17 @@
-import { Github, Instagram, Linkedin, Link2 } from 'lucide-react';
+import { ArrowUpRight, Github, Instagram, Linkedin, Link2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { profile, contactLinks } from '../data/profile';
 import { useI18n } from '../i18n/useI18n';
+import './Footer.css';
 
 const socialIcons = { GitHub: Github, LinkedIn: Linkedin, Instagram };
 
 export default function Footer() {
-  const { t } = useI18n();
+  const { t, path } = useI18n();
+  const scrollToTop = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
 
   return (
     <footer className="border-t border-white/10 px-6 py-4 sm:py-6">
@@ -21,6 +27,16 @@ export default function Footer() {
             );
           })}
         </nav>
+      </div>
+      <div className="footer-signature-row mx-auto max-w-7xl">
+        <Link className="footer-signature" to={path('/')} onClick={scrollToTop}>
+          <span className="footer-signature-mark" aria-hidden="true">{profile.signature.monogram}</span>
+          <span className="footer-signature-text">
+            <span className="footer-signature-label">{t.footer.credit}</span>
+            <span className="footer-signature-name">{profile.signature.name}</span>
+          </span>
+          <ArrowUpRight className="footer-signature-arrow" size={16} aria-hidden="true" />
+        </Link>
       </div>
     </footer>
   );
