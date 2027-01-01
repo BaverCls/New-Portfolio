@@ -5,5 +5,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/contact/", "destination": "/api/contact" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

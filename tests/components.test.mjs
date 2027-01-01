@@ -5,50 +5,46 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 
-test('slider handles an empty list, minimal project and absent optional metadata', async () => {
-  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
-  try {
-    const { default: Slider } = await server.ssrLoadModule('/src/components/ProjectSlider.jsx');
-    const render = projects => renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Slider, { projects })));
-    assert.match(render([]), /Henüz proje yok/);
-    const minimal = render([{ id: 'minimal', slug: 'minimal', title: 'Minimal' }]);
-    assert.match(minimal, /project-placeholder\.svg/);
-    assert.match(minimal, /href="\/projects\/minimal\/"/);
-    assert(!minimal.includes('undefined'));
-  } finally {
-    await server.close();
-  }
-});
+const escape = text => text.replaceAll('&', '&amp;').replaceAll("'", '&#x27;').replaceAll('"', '&quot;');
 
-test('both homepages and every localized detail route render the correct text and links', async () => {
+async function withSite(run) {
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
   try {
-    const { PortfolioRoutes } = await server.ssrLoadModule('/src/App.jsx');
-    const { projects, localizeProject } = await server.ssrLoadModule('/src/data/projects.ts');
-    const { messages } = await server.ssrLoadModule('/src/i18n/messages.ts');
-    const render = route => renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [route] }, createElement(PortfolioRoutes)));
-    for (const language of ['tr', 'en']) {
-      const prefix = language === 'en' ? '/en' : '';
-      const home = render(prefix + '/');
-      assert(home.includes(messages[language].hero.lines[0]));
-      assert(home.includes(messages[language].panel.serviceLabels[3]));
-      assert(home.includes('lucide-smartphone'));
-      assert(!home.includes('AI Workflow'));
-      assert(home.includes(`href="${prefix}/projects/${projects[0].slug}/"`));
-      assert(home.includes('aria-controls="mobile-navigation"'));
-      for (const project of projects) {
-        const html = render(`${prefix}/projects/${project.slug}`);
-        const localized = localizeProject(project, language);
-        assert(html.includes(localized.title.replaceAll('&', '&amp;')));
-        assert(html.includes(localized.fullDescription.split('\n')[0].replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
-        assert(html.includes(`href="${language === 'en' ? '' : '/en'}/projects/${project.slug}"`));
-        assert(!html.includes('undefined'));
-      }
-      assert(render(`${prefix}/projects/web-sitesi-prototipi`).includes('Kot Yapı'));
-      assert(render(`${prefix}/projects/missing`).includes(messages[language].notFound.title));
-      assert(render(`${prefix}/missing`).includes(messages[language].notFound.title));
+    const load = path => server.ssrLoadModule(path);
+    const { Portfolio } = await load('/src/App.jsx');
+    const render = route => renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [route] }, createElement(Portfolio)));
+    await run({ render, load });
+  } finally { await server.close(); }
+}
+
+test('both homepages and every localized project page render the correct text and links', () => withSite(async ({ render, load }) => {
+  const { projects, localizeProject } = await load('/src/data/projects.ts');
+  const { messages } = await load('/src/i18n/messages.ts');
+  for (const language of ['tr', 'en']) {
+    const prefix = language === 'en' ? '/en' : '', t = messages[language];
+    const home = render(prefix + '/');
+    for (const text of [t.hero.title, t.about.bio[0], t.contact.heading, t.form.title]) assert(home.includes(escape(text)), text);
+    for (const id of ['projects', 'about', 'contact']) assert(home.includes(`id="${id}"`) && home.includes(`href="${prefix}/#${id}"`));
+    assert(!home.includes('undefined'));
+    for (const project of projects) {
+      const localized = localizeProject(project, language);
+      assert(home.includes(`href="${prefix}/projects/${project.slug}/"`));
+      assert(home.includes(escape(localized.cardText)));
+      const html = render(`${prefix}/projects/${project.slug}/`);
+      assert(html.includes(escape(localized.title)));
+      assert(html.includes(escape(localized.fullDescription.split('\n')[0])));
+      assert(html.includes(t.states[project.status]));
+      assert(html.includes(`href="${language === 'en' ? '' : '/en'}/projects/${project.slug}/"`));
+      for (const link of [project.githubUrl, project.liveDemoUrl].filter(Boolean)) assert(html.includes(`href="${link}"`));
+      assert(!html.includes('undefined'));
     }
-  } finally {
-    await server.close();
+    assert(render(`${prefix}/projects/web-sitesi-prototipi`).includes('Kot Yapı'));
+    for (const missing of ['/projects/missing', '/missing', '/projects/']) assert(render(prefix + missing).includes(t.notFound.title));
   }
-});
+}));
+
+test('a project with only the required fields still renders', () => withSite(async ({ load }) => {
+  const { default: ProjectDetail } = await load('/src/pages/ProjectDetail.jsx');
+  const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(ProjectDetail, { project: { id: 'x', slug: 'x', title: 'Yalın' } })));
+  assert(html.includes('Yalın') && !html.includes('undefined') && !html.includes('class="stage"'));
+}));

@@ -1,98 +1,67 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Github, ExternalLink, Maximize2, X } from 'lucide-react';
-import { projects, localizeProject } from '../data/projects';
+import { useRef } from 'react';
+import Icon from '../components/Icon';
+import StatusTag from '../components/StatusTag';
+import Viewer from '../components/Viewer';
+import { featuredProjects, localizeProject, projects } from '../data/projects';
 import { useI18n } from '../i18n/useI18n';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import ProjectImage from '../components/ProjectImage';
-import NotFound from './NotFound';
+import { PageLink } from '../lib/navigation';
 
-export default function ProjectDetail() {
-  const { slug } = useParams();
+function Links({ project }) {
+  const { t } = useI18n();
+  const { liveDemoUrl, githubUrl } = project;
+  if (!liveDemoUrl && !githubUrl) return null;
+  return <div className="acts">
+    {liveDemoUrl && <a className="btn" href={liveDemoUrl} target="_blank" rel="noreferrer">{t.projects.demo}</a>}
+    {githubUrl && <a className="btn" href={githubUrl} target="_blank" rel="noreferrer">{t.projects.source}</a>}
+  </div>;
+}
+
+function NextProject({ project }) {
   const { language, t, path } = useI18n();
-  const record = projects.find(project => project.slug === slug || project.aliases?.includes(slug));
-  const project = record && localizeProject(record, language);
-  const english = language === 'en';
-  const dialog = useRef(null);
-  const [enlargedImage, setEnlargedImage] = useState(null);
-  const enlargeLabel = english ? 'Enlarge image' : 'Görseli büyüt';
-  const closeLabel = english ? 'Close' : 'Kapat';
+  const list = featuredProjects.length > 1 ? featuredProjects : projects;
+  const next = localizeProject(list[(list.findIndex(item => item.id === project.id) + 1) % list.length], language);
+  const picture = next.art?.main;
+  return <PageLink className={`nexttile t-${next.slug} ${picture ? 'pic' : ''}`} to={path(`/projects/${next.slug}/`)}>
+    <span>{t.projects.next}</span><h2>{next.name || next.title}</h2>
+    {picture && <img className={picture.height > picture.width ? 'tall' : ''} src={picture.src} width={picture.width} height={picture.height} alt="" loading="lazy" decoding="async" />}
+  </PageLink>;
+}
 
-  function openImage(src, alt) {
-    setEnlargedImage({ src, alt });
-    dialog.current?.showModal();
-  }
+export default function ProjectDetail({ project: record }) {
+  const { language, t, path } = useI18n();
+  const viewer = useRef(null);
+  const project = localizeProject(record, language);
+  const { slug, title, name = title, category, technologies = [], status, screens = [] } = project;
+  const paragraphs = project.fullDescription?.split(/\n\s*\n/).filter(Boolean) ?? [t.projects.missingDescription];
+  const [first, ...rest] = screens;
+  const byPhone = first?.kind === 'phone';
+  const mini = !byPhone && rest.find(screen => screen.kind === 'phone');
+  const wides = rest.filter(screen => screen.kind === 'wide');
+  const phones = byPhone ? rest.slice(1) : [];
 
-  useEffect(() => { window.scrollTo(0, 0); }, [slug]);
-  if (!project) return <NotFound />;
+  const label = screen => screen.label?.[language] || t.projects.screen;
+  const image = (screen, props) => <img src={screen.src} width={screen.width} height={screen.height} alt={`${name}, ${label(screen)}`} {...props} />;
+  const zoom = (screen, className, props) => <button type="button" className={className} aria-label={`${label(screen)}, ${t.projects.enlarge}`} onClick={() => viewer.current.open(screens.indexOf(screen))}>{image(screen, props)}</button>;
+  const figure = screen => <figure key={screen.src} className={screen.kind === 'wide' ? 'wideshot' : ''}>{zoom(screen, 'shot', { loading: 'lazy', decoding: 'async' })}{screen.label && <figcaption>{label(screen)}</figcaption>}</figure>;
+  const text = <div className="text"><h1>{title}</h1>{project.cardText && <p className="lead">{project.cardText}</p>}<Links project={project} /></div>;
 
-  const paragraphs = project.fullDescription?.split(/\n\s*\n/).filter(Boolean) ?? [];
-  const lead = project.shortDescription || paragraphs[0] || t.projects.missingDescription;
-  const rest = (project.shortDescription ? paragraphs : paragraphs.slice(1)).filter(text => text !== lead);
-  const category = [project.category, project.completionDate || project.year].filter(Boolean).join(' · ');
-
-  return (
-    <div className="min-h-screen bg-[#050506]">
-      <Navbar />
-      <main className="portfolio-detail">
-        <Link to={path('/#projects')} className="portfolio-back"><ArrowLeft size={16} aria-hidden="true" />{t.projects.all}</Link>
-        <header className="portfolio-detail-header">
-          {(category || project.isDeveloping) && (
-            <p className="portfolio-detail-meta">
-              {category && <span>{category}</span>}
-              {project.isDeveloping && <span className="portfolio-status"><i />{t.projects.developing}</span>}
-            </p>
-          )}
-          <h1>{project.title}</h1>
-          <p className="portfolio-lead">{lead}</p>
-          <div className="portfolio-detail-links">
-            {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer"><Github size={17} aria-hidden="true" />{t.projects.source}</a>}
-            {project.liveDemoUrl && <a href={project.liveDemoUrl} target="_blank" rel="noreferrer"><ExternalLink size={17} aria-hidden="true" />{t.projects.demo}</a>}
-          </div>
-        </header>
-        <div className="portfolio-detail-art">
-          <ProjectImage src={project.coverImage} alt={project.title} className="w-full" />
-          {project.coverImage && (
-            <button type="button" className="portfolio-zoom-button" onClick={() => openImage(project.coverImage, project.title)}>
-              <Maximize2 size={15} aria-hidden="true" />{enlargeLabel}
-            </button>
-          )}
-        </div>
-        {(project.technologies?.length > 0 || rest.length > 0) && (
-          <section className="portfolio-detail-body">
-            <div>
-              {project.technologies?.length > 0 && <>
-                <h2>{english ? 'Technologies' : 'Teknolojiler'}</h2>
-                <ul className="portfolio-tags">{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>
-              </>}
-            </div>
-            {!!rest.length && <div className="portfolio-detail-copy">
-              <h2>{english ? 'About this project' : 'Proje hakkında'}</h2>
-              {rest.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-            </div>}
-          </section>
-        )}
-        {Boolean(project.galleryImages?.length) && (
-          <section className="portfolio-gallery" aria-label={t.projects.gallery}>
-            <h2>{t.projects.gallery}</h2>
-            <div>{project.galleryImages.map((src, index) => (
-              <button type="button" key={src} className="portfolio-gallery-image" aria-label={enlargeLabel + ' · ' + (index + 1)} onClick={() => openImage(src, project.title + ' — ' + t.projects.galleryImage + ' ' + (index + 1))}>
-                <ProjectImage src={src} alt={project.title + ' — ' + t.projects.galleryImage + ' ' + (index + 1)} className="w-full" loading="lazy" />
-                <Maximize2 size={16} aria-hidden="true" />
-              </button>
-            ))}</div>
-          </section>
-        )}
-      </main>
-      <dialog ref={dialog} className="portfolio-image-dialog" aria-label={enlargedImage?.alt || enlargeLabel}
-        onClose={() => setEnlargedImage(null)} onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}>
-        {enlargedImage && <ProjectImage src={enlargedImage.src} alt={enlargedImage.alt} />}
-        <button type="button" className="portfolio-image-close" autoFocus onClick={() => dialog.current.close()} aria-label={closeLabel}>
-          <X size={20} aria-hidden="true" />
-        </button>
-      </dialog>
-      <Footer />
-    </div>
-  );
+  return <>
+    <main id="main">
+      <div className={`band t-${slug} ${byPhone ? 'hasphone' : first ? 'wide' : 'plain'}`}>
+        <div className="bandtop"><PageLink className="back" to={path('/')} state={{ back: true }}><Icon name="arrow" /><span>{t.projects.all}</span></PageLink><StatusTag status={status} /></div>
+        {byPhone ? <div className="split">{text}<div className="pair">{image(first, { 'data-shot': slug })}{rest[0] && image(rest[0])}</div></div> : text}
+      </div>
+      {first && !byPhone && <div className="stage">{zoom(first, 'shot', { 'data-shot': slug })}{mini && zoom(mini, 'mini', { alt: '' })}</div>}
+      <dl className="facts">
+        {status && <div><dt>{t.projects.status}</dt><dd>{t.states[status]}</dd></div>}
+        {category && <div><dt>{t.projects.category}</dt><dd>{category}</dd></div>}
+        {technologies.length > 0 && <div><dt>{t.projects.technologies}</dt><dd><ul>{technologies.map((item, i) => <li key={i}>{item}</li>)}</ul></dd></div>}
+      </dl>
+      <section className="story"><p className="open">{paragraphs[0]}</p>{paragraphs.length > 1 && <div className="text">{paragraphs.slice(1).map((item, i) => <p key={i}>{item}</p>)}</div>}</section>
+      {phones.length > 0 && <section className={`phones t-${slug}`}>{phones.map(figure)}</section>}
+      {wides.length > 0 && <section className="more">{wides.map(figure)}</section>}
+    </main>
+    <NextProject project={record} />
+    {first && <Viewer ref={viewer} name={name} screens={screens} />}
+  </>;
 }

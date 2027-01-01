@@ -1,290 +1,292 @@
 const tr = {
-  "nav": {
-    "projects": "Projeler",
-    "about": "Hakkımda",
-    "contact": "İletişim",
-    "open": "Menüyü aç",
-    "close": "Menüyü kapat",
-    "label": "Ana gezinme",
-    "home": "Ana sayfa",
-    "social": "profilini aç"
+  nav: {
+    projects: "Projeler",
+    about: "Hakkımda",
+    contact: "İletişim",
+    label: "Ana gezinme",
+    skip: "İçeriğe geç",
+    theme: "Karanlık tema"
   },
-  "language": {
-    "label": "Dil seçimi",
-    "tr": "Türkçe seç",
-    "en": "İngilizce seç"
+  language: {
+    label: "Dil seçimi",
+    tr: "Türkçe seç",
+    en: "İngilizce seç"
   },
-  "hero": {
-    "lines": [
-      "Fikirden",
-      "Çalışan",
-      "Ürüne"
+  hero: {
+    title: "Fikirden çalışan ürüne",
+    description: "Web ve mobil uygulamalar geliştiriyor, projelerimde arayüzden veritabanına kadar farklı katmanlarda çalışıyorum.",
+    cv: "CV’yi indir",
+    pause: "Animasyonu durdur",
+    play: "Animasyonu oynat"
+  },
+  states: {
+    done: "Tamamlandı",
+    beta: "Canlı beta",
+    dev: "Geliştiriliyor",
+    school: "Okul projesi",
+    hobby: "Hobi projesi",
+    plan: "Planlanıyor"
+  },
+  projects: {
+    all: "Tüm projeler",
+    source: "Kaynak kodu",
+    demo: "Canlı demo",
+    technologies: "Teknolojiler",
+    status: "Durum",
+    category: "Alan",
+    next: "Sıradaki proje",
+    screen: "ekran görüntüsü",
+    enlarge: "büyüt",
+    previousScreen: "Önceki ekran",
+    nextScreen: "Sonraki ekran",
+    missingDescription: "Bu projenin açıklaması henüz eklenmedi."
+  },
+  about: {
+    heading: "Hakkımda",
+    bio: [
+      "Bugün özellikle web ve mobil teknolojilere ilgi duyuyor, bir fikri tasarımından iş mantığına kadar çalışan bir ürüne dönüştürmekten keyif alıyorum.",
+      "Yapay Zeka araçlarından yararlanarak daha modern, estetik ve kullanıcı odaklı ürünler geliştirmeye ilgi duyuyorum. Yeni teknolojileri araştırarak ve gerçek projelerde uygulayarak kendimi geliştirmeye devam ediyorum."
     ],
-    "description": "Web ve mobil uygulamalar geliştiriyor, projelerimde arayüzden veritabanına kadar farklı katmanlarda çalışıyorum.",
-    "projects": "Projeleri Gör",
-    "contact": "İletişime Geç"
-  },
-  "panel": {
-    "experience": "Yıl deneyim",
-    "projects": "Proje",
-    "available": "Çalışmaya açık",
-    "opportunities": "Freelance ve iş fırsatları",
-    "services": "Neler Yapıyorum",
-    "serviceLabels": [
-      "MVP Dev",
-      "Full-Stack",
-      "Deployment",
-      "Mobil"
-    ],
-    "location": "İstanbul, Türkiye"
-  },
-  "about": {
-    "label": "Hakkımda",
-    "heading": "Eğitim & Deneyim",
-    "english": "İngilizce (C1)",
-    "frontend": "Frontend Geliştirme",
-    "flag": "Birleşik Krallık bayrağı",
-    "interests": "İlgilendiğim Alanlar",
-    "areas": [
-      "Web",
-      "Veri Mühendisliği",
-      "Yapay Zeka",
-      "Mobil"
-    ],
-    "available": "Müsait",
-    "quote": "Yazılım geliştirmeye frontend ile başladım. Zamanla backend ve veritabanı teknolojileriyle çalışarak web uygulamalarının farklı katmanlarında deneyim kazandım. Geliştirdiğim projelerle mobil uygulama geliştirmeye de adım attım. Bugün özellikle web ve mobil teknolojilere ilgi duyuyor, bir fikri tasarımından iş mantığına kadar çalışan bir ürüne dönüştürmekten keyif alıyorum. Yapay Zeka araçlarından yararlanarak daha modern, estetik ve kullanıcı odaklı ürünler geliştirmeye ilgi duyuyorum. Yeni teknolojileri araştırarak ve gerçek projelerde uygulayarak kendimi geliştirmeye devam ediyorum.",
-    "timeline": [
+    timeline: [
       {
-        "year": "2022-2027",
-        "title": "Bilgisayar Mühendisliği",
-        "subtitle": "İstanbul Arel Üniversitesi",
-        "description": "İstanbul Arel Üniversitesi Bilgisayar Mühendisliği bölümünde eğitimime devam ediyorum. Yazılım dünyasının farklı disiplinlerine dair kapsamlı bir temel altyapı kazanıyorum.",
-        "tags": [
-          "Algoritma",
-          "Veri Yapıları",
-          "Mühendislik"
-        ]
+        year: "2022-2027",
+        title: "Bilgisayar Mühendisliği",
+        subtitle: "İstanbul Arel Üniversitesi",
+        description: "Ocak 2027'de mezun oldum. Eğitimim boyunca yazılımın farklı alanlarında temel edindim ve bunu web, mobil ve veri projelerinde uyguladım."
       },
       {
-        "year": "2024",
-        "title": "Web Development",
-        "subtitle": "Frontend’den full-stack geliştirmeye",
-        "description": "Web geliştirmeye temel frontend teknolojilerini öğrenerek başladım. Sonraki aşamalarda backend ve veritabanı teknolojileriyle çalışarak uçtan uca full-stack web uygulamaları geliştirmeye yöneldim.",
-        "tags": [
-          "Bootstrap",
-          "JavaScript",
-          "React",
-          "Tailwind",
-          "FastAPI",
-          "Spring Boot",
-          "PostgreSQL",
-          "Supabase"
-        ]
+        year: "2023",
+        title: "Web Development",
+        subtitle: "Frontend’den full-stack geliştirmeye",
+        description: "Web geliştirmeye temel frontend teknolojilerini öğrenerek başladım. Sonraki aşamalarda backend ve veritabanı teknolojileriyle çalışarak uçtan uca full-stack web uygulamaları geliştirmeye yöneldim."
       },
       {
-        "year": "2026",
-        "title": "Mobil Geliştirme",
-        "subtitle": "Mobil uygulama geliştirmeye ilk adımlar",
-        "description": "Mobil uygulama geliştirmeye yeni başladım. İlgi duyduğum bu alanda React Native ve Expo ile projeler geliştirerek öğrenmeye ve deneyim kazanmaya devam ediyorum.",
-        "tags": [
-          "React Native",
-          "Expo"
-        ]
+        year: "2026",
+        title: "Mobil Geliştirme",
+        subtitle: "React Native ve Expo ile uçtan uca geliştirme",
+        description: "React Native ve Expo ile mobil uygulama geliştirmeye yöneldim. Mobil arayüzün yanında uygulamanın Spring Boot backend'ini ve PostgreSQL veritabanını da kendim hazırladım."
       }
     ],
-    "mobile": "Mobil"
+    skills: [
+      {
+        name: "Web",
+        detail: "React, JavaScript, Tailwind CSS"
+      },
+      {
+        name: "Backend ve veri",
+        detail: "Java, Spring Boot, Python, SQL"
+      },
+      {
+        name: "Mobil",
+        detail: "React Native, Expo"
+      },
+      {
+        name: "Dil",
+        detail: "İngilizce (C1)"
+      }
+    ]
   },
-  "projects": {
-    "label": "Seçili Projeler",
-    "heading": "Öne Çıkan Çalışmalarım",
-    "emptyTitle": "Henüz proje yok",
-    "emptyDescription": "Yayına alınmış bir proje bulunamadı. Yeni çalışmalar eklendiğinde bu alanda görünecek.",
-    "carousel": "slayt gösterisi",
-    "pause": "Otomatik geçişi durdur",
-    "play": "Otomatik geçişi başlat",
-    "developing": "Geliştirme Aşamasında",
-    "details": "Projeyi incele",
-    "previous": "Önceki proje",
-    "next": "Sonraki proje",
-    "all": "Tüm projeler",
-    "source": "Kaynak kodu",
-    "demo": "Canlı demo",
-    "gallery": "Proje galerisi",
-    "galleryImage": "galeri",
-    "missingDescription": "Bu projenin açıklaması henüz eklenmedi.",
-    "missingImage": "Proje görseli henüz eklenmedi"
+  contact: {
+    heading: "Bir proje fikriniz mi var?",
+    description: "Bir web ya da mobil uygulama fikriniz varsa, bana yazın. Üzerine birlikte konuşalım.",
+    write: "Mesaj yaz",
+    ideasLabel: "Ne yaptırmak istiyorsunuz?",
+    ideas: {
+      web: {
+        label: "Web sitesi",
+        start: "Bir web sitesi fikrim var. "
+      },
+      app: {
+        label: "Mobil uygulama",
+        start: "Bir mobil uygulama fikrim var. "
+      },
+      panel: {
+        label: "Yönetim paneli",
+        start: "Bir yönetim paneli fikrim var. "
+      },
+      open: {
+        label: "Henüz net değil"
+      }
+    }
   },
-  "contact": {
-    "heading": "Bir proje fikriniz mi var?",
-    "description": "Bir web ya da mobil uygulama fikriniz varsa, bana yazın. Üzerine birlikte konuşalım.",
-    "sendEmail": "E-posta gönder",
-    "openMailApp": "Posta uygulamasında aç",
-    "copyEmail": "E-posta adresini kopyala",
-    "emailCopied": "E-posta adresi kopyalandı.",
-    "emailSelected": "E-posta adresi seçildi. Kopyalamak için klavyenizi kullanabilirsiniz.",
-    "previewAlt": "Portfolyonun dizüstü bilgisayar ve telefon ekranlarındaki açılış görünümü",
-    "webTitle": "Web uygulamaları",
-    "webDescription": "Arayüzden veritabanına uzanan web projeleri.",
-    "mobileTitle": "Mobil uygulamalar",
-    "mobileDescription": "React Native ve Expo ile iOS ve Android.",
-    "socialLinks": "Sosyal medya"
+  form: {
+    title: "Mesaj yazın",
+    intro: "Projenizi, sorunuzu ya da iş teklifinizi kısaca anlatın.",
+    name: "Adınız",
+    email: "E-posta adresiniz",
+    message: "Mesajınız",
+    send: "Gönder",
+    sending: "Gönderiliyor",
+    close: "Kapat",
+    privacy: "Bilgileriniz yalnızca size yanıt vermek için kullanılır.",
+    nameError: "Adınızı yazın.",
+    emailError: "Geçerli bir e-posta yazın. Örnek: ad@ornek.com",
+    messageError: "Mesajınız en az 10 karakter olmalı.",
+    sentTitle: "Mesajınız gönderildi",
+    sent: "Yanıtı şu adrese göndereceğim:",
+    failed: "Mesaj gönderilemedi. Yazdıklarınız duruyor; tekrar deneyebilir ya da e-postayla gönderebilirsiniz.",
+    tooMany: "Kısa sürede çok fazla mesaj gönderildi. Biraz sonra tekrar deneyin ya da e-postayla yazın.",
+    byEmail: "E-postayla gönder",
+    orEmail: "E-postayı tercih ederseniz:",
+    trap: "Bu alanı boş bırakın"
   },
-  "footer": {
-    "credit": "Tasarım & Geliştirme"
+  footer: {
+    credit: "Tasarım ve geliştirme"
   },
-  "notFound": {
-    "title": "Sayfa bulunamadı",
-    "description": "Bu adres mevcut değil veya proje kaldırılmış olabilir.",
-    "back": "Ana sayfaya dön"
+  notFound: {
+    title: "Sayfa bulunamadı",
+    description: "Bu adres mevcut değil veya proje kaldırılmış olabilir.",
+    back: "Ana sayfaya dön"
   },
-  "seo": {
-    "title": "Mustafa Baver Çalış | Full-Stack Developer",
-    "description": "Mustafa Baver Çalış'ın web ve mobil projeleri, deneyimi ve iletişim bilgileri."
+  seo: {
+    title: "Mustafa Baver Çalış | Full-Stack Developer",
+    description: "Mustafa Baver Çalış'ın web ve mobil projeleri, deneyimi ve iletişim bilgileri."
   }
 };
 
 const en: typeof tr = {
-  "nav": {
-    "projects": "Projects",
-    "about": "About",
-    "contact": "Contact",
-    "open": "Open menu",
-    "close": "Close menu",
-    "label": "Main navigation",
-    "home": "Home",
-    "social": "open profile"
+  nav: {
+    projects: "Projects",
+    about: "About",
+    contact: "Contact",
+    label: "Main navigation",
+    skip: "Skip to content",
+    theme: "Dark theme"
   },
-  "language": {
-    "label": "Select language",
-    "tr": "Switch to Turkish",
-    "en": "Switch to English"
+  language: {
+    label: "Select language",
+    tr: "Switch to Turkish",
+    en: "Switch to English"
   },
-  "hero": {
-    "lines": [
-      "From Ideas",
-      "To Working",
-      "Products"
+  hero: {
+    title: "From ideas to working products",
+    description: "I build web and mobile applications and work across different layers, from the interface to the database.",
+    cv: "Download CV",
+    pause: "Pause animation",
+    play: "Play animation"
+  },
+  states: {
+    done: "Completed",
+    beta: "Live beta",
+    dev: "In development",
+    school: "School project",
+    hobby: "Hobby project",
+    plan: "Planned"
+  },
+  projects: {
+    all: "All projects",
+    source: "Source code",
+    demo: "Live demo",
+    technologies: "Technologies",
+    status: "Status",
+    category: "Field",
+    next: "Next project",
+    screen: "screenshot",
+    enlarge: "enlarge",
+    previousScreen: "Previous screen",
+    nextScreen: "Next screen",
+    missingDescription: "A description has not been added for this project yet."
+  },
+  about: {
+    heading: "About",
+    bio: [
+      "Today, I am particularly interested in web and mobile technologies, and I enjoy turning an idea into a working product, from its design to its business logic.",
+      "I am interested in using AI tools to build more modern, visually refined, and user-focused products. I continue to develop my skills by exploring new technologies and applying them in real projects."
     ],
-    "description": "I build web and mobile applications and work across different layers, from the interface to the database.",
-    "projects": "View Projects",
-    "contact": "Get in Touch"
-  },
-  "panel": {
-    "experience": "Years of experience",
-    "projects": "Projects",
-    "available": "Open to work",
-    "opportunities": "Freelance and career opportunities",
-    "services": "What I Do",
-    "serviceLabels": [
-      "MVP Dev",
-      "Full-Stack",
-      "Deployment",
-      "Mobile"
-    ],
-    "location": "Istanbul, Türkiye"
-  },
-  "about": {
-    "label": "About",
-    "heading": "Education & Experience",
-    "english": "English (C1)",
-    "frontend": "Frontend Development",
-    "flag": "United Kingdom flag",
-    "interests": "Areas of Interest",
-    "areas": [
-      "Web",
-      "Data Engineering",
-      "Artificial Intelligence",
-      "Mobile"
-    ],
-    "available": "Available",
-    "quote": "I started in software development with frontend work. Over time, working with backend systems and databases gave me experience across the different layers of web applications. My projects also led me to take my first steps into mobile app development. Today, I am particularly interested in web and mobile technologies, and I enjoy turning an idea into a working product, from its design to its business logic. I am interested in using AI tools to build more modern, visually refined, and user-focused products. I continue to develop my skills by exploring new technologies and applying them in real projects.",
-    "timeline": [
+    timeline: [
       {
-        "year": "2022-2027",
-        "title": "Computer Engineering",
-        "subtitle": "Istanbul Arel University",
-        "description": "I am studying Computer Engineering at Istanbul Arel University, building a broad foundation across different areas of software engineering.",
-        "tags": [
-          "Algorithms",
-          "Data Structures",
-          "Engineering"
-        ]
+        year: "2022-2027",
+        title: "Computer Engineering",
+        subtitle: "Istanbul Arel University",
+        description: "I graduated in January 2027. During my studies I built a foundation across different areas of software and applied it in web, mobile, and data projects."
       },
       {
-        "year": "2024",
-        "title": "Web Development",
-        "subtitle": "From frontend to full-stack development",
-        "description": "I started with the fundamentals of frontend development. As I began working with backend systems and databases, I moved into building full-stack web applications from end to end.",
-        "tags": [
-          "Bootstrap",
-          "JavaScript",
-          "React",
-          "Tailwind",
-          "FastAPI",
-          "Spring Boot",
-          "PostgreSQL",
-          "Supabase"
-        ]
+        year: "2023",
+        title: "Web Development",
+        subtitle: "From frontend to full-stack development",
+        description: "I started with the fundamentals of frontend development. As I began working with backend systems and databases, I moved into building full-stack web applications from end to end."
       },
       {
-        "year": "2026",
-        "title": "Mobile Development",
-        "subtitle": "Getting started with mobile apps",
-        "description": "I recently started exploring mobile application development. It is an area that interests me, and I am continuing to learn and gain experience through projects built with React Native and Expo.",
-        "tags": [
-          "React Native",
-          "Expo"
-        ]
+        year: "2026",
+        title: "Mobile Development",
+        subtitle: "End-to-end development with React Native and Expo",
+        description: "I moved into mobile app development with React Native and Expo. Alongside the mobile interface, I also built the app's Spring Boot backend and PostgreSQL database."
       }
     ],
-    "mobile": "Mobile"
+    skills: [
+      {
+        name: "Web",
+        detail: "React, JavaScript, Tailwind CSS"
+      },
+      {
+        name: "Backend and data",
+        detail: "Java, Spring Boot, Python, SQL"
+      },
+      {
+        name: "Mobile",
+        detail: "React Native, Expo"
+      },
+      {
+        name: "Language",
+        detail: "English (C1)"
+      }
+    ]
   },
-  "projects": {
-    "label": "Selected Projects",
-    "heading": "Featured Work",
-    "emptyTitle": "No projects yet",
-    "emptyDescription": "There are no published projects yet. New work will appear here when added.",
-    "carousel": "carousel",
-    "pause": "Pause automatic slides",
-    "play": "Start automatic slides",
-    "developing": "In Development",
-    "details": "Explore project",
-    "previous": "Previous project",
-    "next": "Next project",
-    "all": "All projects",
-    "source": "Source code",
-    "demo": "Live demo",
-    "gallery": "Project gallery",
-    "galleryImage": "gallery",
-    "missingDescription": "A description has not been added for this project yet.",
-    "missingImage": "Project image coming soon"
+  contact: {
+    heading: "Have a project in mind?",
+    description: "If you have an idea for a web or mobile app, write to me. We can talk it through.",
+    write: "Write a message",
+    ideasLabel: "What would you like to build?",
+    ideas: {
+      web: {
+        label: "Website",
+        start: "I have an idea for a website. "
+      },
+      app: {
+        label: "Mobile app",
+        start: "I have an idea for a mobile app. "
+      },
+      panel: {
+        label: "Admin panel",
+        start: "I have an idea for an admin panel. "
+      },
+      open: {
+        label: "Not sure yet"
+      }
+    }
   },
-  "contact": {
-    "heading": "Have a project in mind?",
-    "description": "If you have an idea for a web or mobile app, write to me. We can talk it through.",
-    "sendEmail": "Send an email",
-    "openMailApp": "Open in mail app",
-    "copyEmail": "Copy email address",
-    "emailCopied": "Email address copied.",
-    "emailSelected": "Email address selected. You can copy it with your keyboard.",
-    "previewAlt": "The portfolio’s opening section on laptop and phone screens",
-    "webTitle": "Web applications",
-    "webDescription": "Web projects from the interface to the database.",
-    "mobileTitle": "Mobile applications",
-    "mobileDescription": "React Native and Expo for iOS and Android.",
-    "socialLinks": "Social media"
+  form: {
+    title: "Write a message",
+    intro: "Tell me briefly about your project, question or job offer.",
+    name: "Your name",
+    email: "Your email",
+    message: "Your message",
+    send: "Send",
+    sending: "Sending",
+    close: "Close",
+    privacy: "Your details are only used to reply to you.",
+    nameError: "Enter your name.",
+    emailError: "Enter a valid email. Example: name@example.com",
+    messageError: "Your message needs at least 10 characters.",
+    sentTitle: "Your message was sent",
+    sent: "I will reply to:",
+    failed: "The message could not be sent. Your text is still here; try again or send it by email.",
+    tooMany: "Too many messages in a short time. Try again in a little while, or write by email.",
+    byEmail: "Send by email",
+    orEmail: "If you prefer email:",
+    trap: "Leave this field empty"
   },
-  "footer": {
-    "credit": "Design & Development"
+  footer: {
+    credit: "Design and development"
   },
-  "notFound": {
-    "title": "Page not found",
-    "description": "This address does not exist, or the project may have been removed.",
-    "back": "Back to home"
+  notFound: {
+    title: "Page not found",
+    description: "This address does not exist, or the project may have been removed.",
+    back: "Back to home"
   },
-  "seo": {
-    "title": "Mustafa Baver Çalış | Full-Stack Developer",
-    "description": "Web and mobile projects, experience, and contact information for Mustafa Baver Çalış."
+  seo: {
+    title: "Mustafa Baver Çalış | Full-Stack Developer",
+    description: "Web and mobile projects, experience, and contact information for Mustafa Baver Çalış."
   }
 };
 

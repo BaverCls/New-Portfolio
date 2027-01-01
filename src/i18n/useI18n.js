@@ -5,5 +5,5 @@ import { languageFromPath, localizePath } from './locale';
 export function useI18n() {
   const { pathname } = useLocation();
   const language = languageFromPath(pathname);
-  return { language, t: messages[language] || messages.tr, path: target => localizePath(target, language) };
+  return { language, t: messages[language], path: target => localizePath(target, language) };
 }

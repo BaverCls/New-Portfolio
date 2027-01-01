@@ -13,8 +13,8 @@ for (const file of files) {
   }
 }
 const { projects, localizeProject } = await loadContent('../src/data/projects.ts');
-for (const project of projects) for (const image of [project.coverImage, ...(project.galleryImages || [])].filter(Boolean)) assert(existsSync(join('dist', image)), `Missing image: ${image}`);
-for (const file of ['index.html', 'robots.txt', 'favicon.svg', 'images/project-placeholder.svg']) assert(existsSync(join('dist', file)), `Missing asset: ${file}`);
+for (const project of projects) for (const { src } of [...Object.values(project.art || {}), ...(project.screens || [])]) assert(existsSync(join('dist', src)), `Missing image: ${src}`);
+for (const file of ['index.html', 'robots.txt', 'favicon.svg', 'images/hero-wall.webp']) assert(existsSync(join('dist', file)), `Missing asset: ${file}`);
 for (const language of ['tr', 'en']) {
   const prefix = language === 'en' ? 'en/' : '';
   const home = readFileSync(join('dist', prefix, 'index.html'), 'utf8');
