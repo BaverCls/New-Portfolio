@@ -297,19 +297,26 @@ const projectRecords: Project[] = [
     "id": "10",
     "slug": "planner",
     "title": "Planner",
-    "cardText": "Bilgisayarda ve telefonda tarayıcıdan çalışacak kişisel ajanda.",
-    "status": "plan",
+    "cardText": "Planları ve harcamaları tek yerde tutan kişisel ajanda. Henüz başında.",
+    "status": "dev",
     "size": "small",
-    "shortDescription": "Bilgisayarda ve telefonda tarayıcıdan kullanılacak, ajanda benzeri kişisel planlama uygulaması.",
-    "fullDescription": "Planner, ajanda mantığıyla çalışacak kişisel bir planlama uygulaması. Önceliğim web: bilgisayarda tarayıcıdan açılması, telefonda ise ana ekrana eklenip uygulama gibi kullanılabilmesi.\n\nProje henüz çok erken aşamada; kapsamı ve teknolojileri netleşmedi.",
+    "shortDescription": "Bilgisayarda ve telefonda tarayıcıdan kullanılan, plan ve harcamaları bir arada tutan kişisel ajanda. Geliştirme aşamasında.",
+    "fullDescription": "Planner, günlük planları ve harcamaları bir arada tutan kişisel bir ajanda. Bir yanda günün akışı ve boş saatler, diğer yanda hafta görünümü, henüz günü belli olmayan işler ve harcamalar yer alıyor.\n\nBilgisayarda tarayıcıdan, telefonda ise ana ekrana eklenerek kullanılması için tasarlıyorum. Geliştirmenin henüz başındayım; buradaki ekranlar örnek veriyle çekildi ve ileride değişecek.",
     "category": "Kişisel Proje",
+    "technologies": ["React", "TypeScript", "Supabase"],
     "displayOrder": 10,
+    "screens": [
+      { "src": "/images/projects/planner-1.webp", "width": 2160, "height": 1350, "kind": "wide", "label": { "tr": "Hafta", "en": "Week" } },
+      { "src": "/images/projects/planner-2.webp", "width": 2160, "height": 1350, "kind": "wide", "label": { "tr": "Takvim", "en": "Calendar" } },
+      { "src": "/images/projects/planner-3.webp", "width": 2160, "height": 1350, "kind": "wide", "label": { "tr": "Harcama", "en": "Expenses" } },
+      { "src": "/images/projects/planner-m.webp", "width": 828, "height": 1736, "kind": "phone", "label": { "tr": "Telefonda", "en": "On a phone" } }
+    ],
     "translations": {
       "en": {
         "title": "Planner",
-        "cardText": "A personal agenda that will run in the browser on computer and phone.",
-        "shortDescription": "A personal, agenda-style planning app meant to run in the browser on both computers and phones.",
-        "fullDescription": "Planner is a personal planning app that will work like an agenda. The web comes first: it should open in the browser on a computer, and be added to the home screen and used like an app on a phone.\n\nThe project is at a very early stage, and its scope and technologies are not settled yet.",
+        "cardText": "A personal agenda for plans and expenses in one place. Still at an early stage.",
+        "shortDescription": "A personal agenda that keeps plans and expenses together, used in the browser on computers and phones. In development.",
+        "fullDescription": "Planner is a personal agenda that keeps daily plans and expenses together. One side shows the flow of the day and its free hours; the other holds the week, tasks without a day yet, and expenses.\n\nI am designing it to run in the browser on a computer and from the home screen on a phone. Development has only just started; the screens here use sample data and will change.",
         "category": "Personal Project"
       }
     }
@@ -318,21 +325,28 @@ const projectRecords: Project[] = [
     "id": "11",
     "slug": "friendship-quiz",
     "title": "Friendship Quiz",
-    "cardText": "Arkadaşların seni ne kadar tanıyor? Hesap gerektirmeyen küçük bir quiz.",
+    "cardText": "Arkadaşların seni ne kadar tanıyor? Hesap gerektirmeyen küçük bir quiz prototipi.",
     "status": "hobby",
     "size": "small",
     "shortDescription": "Arkadaşlarının seni ne kadar tanıdığını ölçen, hesap gerektirmeyen küçük bir quiz.",
-    "fullDescription": "Kendin hakkında on soruluk bir quiz hazırlayıp bağlantısını paylaşıyorsun; arkadaşların çözüyor, isterlerse sana özel bir mektup bırakıyor. Hobi olarak kısa sürede yaptığım küçük bir proje.",
+    "fullDescription": "Kendin hakkında on soruluk bir quiz hazırlayıp bağlantısını paylaşıyorsun; arkadaşların çözüyor, isterlerse sana özel bir mektup bırakıyor. Hobi olarak kısa sürede yaptığım küçük bir proje.\n\nProje şu an prototip aşamasında; geliştirmeye devam edip etmeyeceğim ileride belli olacak. Buradaki bağlantı demo adresine gider.",
     "technologies": ["React", "TypeScript", "Cloudflare Workers"],
     "category": "Web Uygulaması",
+    "liveDemoUrl": "https://friendshipquiz.bavdev.workers.dev/",
     "githubUrl": "https://github.com/BaverCls/FriendshipQuiz",
     "displayOrder": 11,
+    "screens": [
+      { "src": "/images/projects/friend-1.webp", "width": 2160, "height": 1350, "kind": "wide", "label": { "tr": "Ana sayfa", "en": "Home" } },
+      { "src": "/images/projects/friend-2.webp", "width": 2160, "height": 1350, "kind": "wide", "label": { "tr": "Davet hazırlama", "en": "Preparing the invitation" } },
+      { "src": "/images/projects/friend-3.webp", "width": 2160, "height": 1350, "kind": "wide", "label": { "tr": "Mektuplar", "en": "Letters" } },
+      { "src": "/images/projects/friend-m.webp", "width": 828, "height": 1736, "kind": "phone", "label": { "tr": "Telefonda", "en": "On a phone" } }
+    ],
     "translations": {
       "en": {
         "title": "Friendship Quiz",
-        "cardText": "How well do your friends know you? A small quiz, no account needed.",
+        "cardText": "How well do your friends know you? A small quiz prototype, no account needed.",
         "shortDescription": "A small quiz, no account needed, that shows how well your friends know you.",
-        "fullDescription": "You write a ten-question quiz about yourself and share the link; your friends take it and can leave you a private letter. A small hobby project I built in a short time.",
+        "fullDescription": "You write a ten-question quiz about yourself and share the link; your friends take it and can leave you a private letter. A small hobby project I built in a short time.\n\nIt is a prototype for now, and I have not decided yet whether to take it further. The link here goes to the demo address.",
         "category": "Web Application"
       }
     }

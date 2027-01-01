@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { POST } from '../api/contact.js';
+import { loadContent } from '../scripts/content-utils.mjs';
 
-const good = { name: 'Deneme Kişi', email: 'deneme@example.com', message: 'Merhaba, bir web sitesi fikrim var.', language: 'tr', trap: '', elapsed: 9000 };
+const { messages } = await loadContent('../src/i18n/messages.ts');
+
+const good = { name: 'Deneme Kişi', email: 'deneme@example.com', message: 'Merhaba, bir web sitesi fikrim var.', consent: true, language: 'tr', trap: '', elapsed: 9000 };
 let visitor = 0;
 const send = (data, headers = {}) => POST(new Request('https://site.test/api/contact/', {
   method: 'POST', body: typeof data === 'string' ? data : JSON.stringify(data),
@@ -34,6 +37,13 @@ test('a valid message is forwarded once, and replies go to the visitor', () => w
   assert(calls[0].body.text.includes(good.message));
 }));
 
+test('every ready-made opening sentence can be sent as it is', () => withResend(ok, async calls => {
+  const starts = Object.values(messages).flatMap(t => Object.values(t.contact.ideas).map(idea => idea.start)).filter(Boolean);
+  assert(starts.length >= 6);
+  for (const message of starts) assert.equal((await send({ ...good, message })).status, 200, message);
+  assert.equal(calls.length, starts.length);
+}));
+
 test('wrong, oversized, automated and foreign requests are refused before sending', () => withResend(ok, async calls => {
   const status = async (data, headers) => (await send(data, headers)).status;
   assert.equal(await status({ ...good, name: ' ' }), 400);
@@ -42,6 +52,8 @@ test('wrong, oversized, automated and foreign requests are refused before sendin
   assert.equal(await status({ ...good, message: 'kısa' }), 400);
   assert.equal(await status({ ...good, message: 'x'.repeat(2001) }), 400);
   assert.equal(await status({ ...good, message: { a: 1 } }), 400);
+  assert.equal(await status({ ...good, consent: undefined }), 400);
+  assert.equal(await status({ ...good, consent: 'true' }), 400);
   assert.equal(await status({ ...good, trap: 'dolu' }), 400);
   assert.equal(await status({ ...good, elapsed: 300 }), 400);
   assert.equal(await status('{'), 400);

@@ -118,7 +118,24 @@ const tr = {
     send: "Gönder",
     sending: "Gönderiliyor",
     close: "Kapat",
-    privacy: "Bilgileriniz yalnızca size yanıt vermek için kullanılır.",
+    privacyLink: "Aydınlatma metni",
+    privacyLead: "Bilgileriniz yalnızca size yanıt vermek için kullanılır.",
+    consent: "Mesajımın yurt dışındaki hizmetler (Vercel, Resend, Gmail) üzerinden iletilmesine açık rıza veriyorum.",
+    consentRisk: "Bu ülkelerde verilere Türkiye'dekiyle aynı koruma sağlanmayabilir.",
+    consentError: "Göndermek için bu onay gerekiyor. Dilerseniz doğrudan e-posta da yazabilirsiniz.",
+    starterHint: "Böyle de gönderebilirsiniz; birkaç ayrıntı eklerseniz daha net yanıt veririm.",
+    backToForm: "Mesaja dön",
+    notice: {
+      title: "Aydınlatma metni",
+      sections: [
+        ["Veri sorumlusu", "Mustafa Baver Çalış. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca hazırlanmıştır."],
+        ["Hangi bilgiler, neden", "Adınız, e-posta adresiniz ve mesajınız, size yanıt verebilmek için kullanılır. Art arda gönderimi sınırlamak için IP adresiniz de kısa süre sunucu belleğinde tutulur. Bilgileriniz reklam için kullanılmaz."],
+        ["Nasıl ve hangi sebeple", "Bilgiler bu formu doldurduğunuzda elektronik olarak alınır. Hukuki sebep, size yanıt verme konusundaki meşru menfaat (KVKK md. 5/2-f), iş görüşmelerinde ise sözleşmenin kurulması için gerekli olmasıdır (md. 5/2-c)."],
+        ["Kimlere aktarılır", "Mesaj; siteyi barındıran Vercel, e-postayı ileten Resend ve e-posta kutusunu sağlayan Google (Gmail) üzerinden bana ulaşır. Bu hizmetler bilgileri yurt dışında işler. Aktarım, formda ayrıca verdiğiniz açık rızaya dayanır (md. 9/6-a)."],
+        ["Ne kadar saklanır", "Mesajınız, görüşmemiz için gerekli olduğu sürece e-posta kutumda kalır; istediğinizde silerim. Resend gönderim kayıtlarını 30 gün saklar."],
+        ["Haklarınız", "KVKK md. 11 uyarınca bilgilerinizin işlenip işlenmediğini, amacını ve aktarıldığı kişileri öğrenebilir; düzeltilmesini, silinmesini ve bunun aktarılan kişilere bildirilmesini isteyebilir, yalnızca otomatik analizle çıkan aleyhinize sonuca itiraz edebilir ve hukuka aykırı işleme nedeniyle zararınızın giderilmesini talep edebilirsiniz. Rızanızı dilediğiniz zaman geri alabilirsiniz. Başvuru için:"]
+      ]
+    },
     nameError: "Adınızı yazın.",
     emailError: "Geçerli bir e-posta yazın. Örnek: ad@ornek.com",
     messageError: "Mesajınız en az 10 karakter olmalı.",
@@ -264,7 +281,24 @@ const en: typeof tr = {
     send: "Send",
     sending: "Sending",
     close: "Close",
-    privacy: "Your details are only used to reply to you.",
+    privacyLink: "Privacy notice",
+    privacyLead: "Your details are only used to reply to you.",
+    consent: "I give my explicit consent for my message to be delivered through services abroad (Vercel, Resend, Gmail).",
+    consentRisk: "Data may not have the same protection there as in Türkiye.",
+    consentError: "This consent is needed to send the form. You can also write an email directly.",
+    starterHint: "You can send it like this; a few details would help me give a clearer answer.",
+    backToForm: "Back to the message",
+    notice: {
+      title: "Privacy notice",
+      sections: [
+        ["Data controller", "Mustafa Baver Çalış. This notice is given under the Turkish Personal Data Protection Law No. 6698 (KVKK)."],
+        ["Which details and why", "Your name, email address and message are used to reply to you. Your IP address is also kept in server memory for a short time to limit repeated sending. Your details are not used for advertising."],
+        ["How and on what basis", "The details are collected electronically when you fill in this form. The legal basis is the legitimate interest in replying to you (KVKK art. 5/2-f) and, for work enquiries, steps needed to enter into a contract (art. 5/2-c)."],
+        ["Who receives them", "The message reaches me through Vercel, which hosts the site, Resend, which delivers the email, and Google (Gmail), which provides the mailbox. These services process the details outside Türkiye. The transfer is based on the explicit consent you give separately in the form (art. 9/6-a)."],
+        ["How long they are kept", "Your message stays in my mailbox as long as our conversation needs it, and I delete it when you ask. Resend keeps delivery records for 30 days."],
+        ["Your rights", "Under KVKK art. 11 you can learn whether your details are processed, why, and who receives them; ask for them to be corrected or deleted and for recipients to be told; object to an unfavourable result based only on automated analysis; and claim compensation for damage caused by unlawful processing. You can withdraw your consent at any time. To apply, write to:"]
+      ]
+    },
     nameError: "Enter your name.",
     emailError: "Enter a valid email. Example: name@example.com",
     messageError: "Your message needs at least 10 characters.",

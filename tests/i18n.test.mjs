@@ -59,7 +59,7 @@ test('project states, stacks and links match the confirmed content', () => {
   const site = projects.find(project => project.id === '7');
   const byId = id => projects.find(project => project.id === id);
   const withStatus = status => projects.filter(project => project.status === status).map(project => project.id);
-  assert.deepEqual([withStatus('done'), withStatus('beta'), withStatus('dev'), withStatus('plan'), withStatus('hobby')], [['7', '8'], ['9'], ['3'], ['10'], ['11']]);
+  assert.deepEqual([withStatus('done'), withStatus('beta'), withStatus('dev'), withStatus('plan'), withStatus('hobby')], [['7', '8'], ['9'], ['3', '10'], [], ['11']]);
   assert(!/geliştirilme aşamasında/.test(byId('4').fullDescription) && !/under active development/.test(byId('4').translations.en.fullDescription));
   assert.equal(byId('8').githubUrl, 'https://github.com/BaverCls/retail-inventory-optimization');
   assert(!/geliştirme aşamasında/i.test(site.fullDescription) && !/under development/i.test(site.translations.en.fullDescription));

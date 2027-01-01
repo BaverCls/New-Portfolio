@@ -31,7 +31,7 @@ Tek aile: Archivo, sitenin kendisinden sunulur. Başlıklar hafif geniş (`font-
 - Kartta gerçek ekran görüntüsü kullanılır; tanıtım afişi kullanılmaz.
 
 ## Form
-Yerel `<dialog>`. Etiket alanın üstünde, hata alanın altındadır ve ne yapılacağını söyler. Gönderilemeyen mesaj silinmez, e-posta seçeneği çıkar. "Gönderildi" yalnızca sunucu onaylayınca görünür.
+Yerel `<dialog>`. Etiket alanın üstünde, hata alanın altındadır ve ne yapılacağını söyler. Gönderilemeyen mesaj silinmez, e-posta seçeneği çıkar. "Gönderildi" yalnızca sunucu onaylayınca görünür; yeşil daire ve tik çizilir, yazı ardından gelir. Aydınlatma metni aynı pencerede açılır, yurt dışına aktarım onayı ondan ayrı bir kutudur ve önceden işaretli gelmez.
 
 ## Hareket
 - Eğri `cubic-bezier(.2, .75, .15, 1)`; tepki 0,2–0,3 sn, açılma 0,6 sn.
@@ -40,6 +40,7 @@ Yerel `<dialog>`. Etiket alanın üstünde, hata alanın altındadır ve ne yap�
 - "Hareketi azalt" ayarında bütün geçişler kapanır.
 
 ## Mobil ve erişilebilirlik
+- Görsel hiçbir genişlikte metnin üstüne gelmez: 760 px ve altında kart görselleri metnin altından akar, açılış görseli metnin bittiği yerde başlar.
 - 760 px ve altında menü ekranın altındadır. Dokunma alanları en az 40 px.
 - Klavye odağı her yerde görünür, yazı kontrastı en az 4,5:1.
 - TR ve EN aynı yerleşimi kullanır; yeni metin iki dilde denenir.

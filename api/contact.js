@@ -36,8 +36,9 @@ export async function POST(request) {
     data = JSON.parse(body);
   } catch { return answer(400, { error: 'json' }); }
 
-  const { name, email, message, language, trap, elapsed } = data || {};
+  const { name, email, message, consent, language, trap, elapsed } = data || {};
   const invalid = Object.entries({ name, email, message }).filter(([id, value]) => typeof value !== 'string' || !rules[id](value)).map(([id]) => id);
+  if (!rules.consent(consent)) invalid.push('consent');
   if (invalid.length) return answer(400, { error: 'fields', fields: invalid });
   // People leave the hidden field empty and need more than two seconds to fill in the form.
   if (trap || !(elapsed > 2000)) return answer(400, { error: 'spam' });
@@ -54,7 +55,7 @@ export async function POST(request) {
       body: JSON.stringify({
         from: process.env.CONTACT_FROM || defaultFrom, to: [process.env.CONTACT_TO || defaultTo], reply_to: email.trim(),
         subject: `Portfolyo mesajı: ${oneLine(name).slice(0, limits.name)}`,
-        text: `${message.trim()}\n\n--\n${oneLine(name)}\n${email.trim()}\nSite dili: ${language === 'en' ? 'İngilizce' : 'Türkçe'}\n\nBu e-postayı yanıtladığınızda cevap doğrudan gönderene gider.`,
+        text: `${message.trim()}\n\n--\n${oneLine(name)}\n${email.trim()}\nSite dili: ${language === 'en' ? 'İngilizce' : 'Türkçe'}\nYurt dışına aktarım için açık rıza: verildi (${new Date().toISOString()})\n\nBu e-postayı yanıtladığınızda cevap doğrudan gönderene gider.`,
       }),
     });
     if (!response.ok) { console.error('Resend refused the message', response.status, (await response.text()).slice(0, 300)); return answer(502, { error: 'delivery' }); }
